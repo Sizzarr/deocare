@@ -60,9 +60,12 @@ supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
 app = FastAPI(title="Deocare Chatbot Recommendation API")
 
 
+FRONTEND_URL = os.getenv("FRONTEND_URL", "*")
+origins = [url.strip() for url in FRONTEND_URL.split(",")] if FRONTEND_URL != "*" else ["*"]
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -113,8 +116,12 @@ class ProductUpdate(BaseModel):
     gambar_url: str
     shopee_url: str
 
-JWT_SECRET = os.getenv("JWT_SECRET", "super-secret-deocare-key-2026-extra-long")
-JWT_REFRESH_SECRET = os.getenv("JWT_REFRESH_SECRET", "super-secret-deocare-refresh-key-2026")
+JWT_SECRET = os.getenv("JWT_SECRET")
+JWT_REFRESH_SECRET = os.getenv("JWT_REFRESH_SECRET")
+
+if not JWT_SECRET or not JWT_REFRESH_SECRET:
+    raise RuntimeError("JWT_SECRET dan JWT_REFRESH_SECRET wajib diisi di file .env")
+
 JWT_ALGORITHM = "HS256"
 security = HTTPBearer()
 
@@ -143,14 +150,28 @@ async def upload_image(file: UploadFile = File(...), credentials: HTTPAuthorizat
     if not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="File yang diunggah harus berupa gambar")
         
-    frontend_img_dir = Path(__file__).parent.parent / "deocare-frontend" / "assets" / "img"
-    frontend_img_dir.mkdir(parents=True, exist_ok=True)
-    
-    file_path = frontend_img_dir / file.filename
-    with file_path.open("wb") as buffer:
-        shutil.copyfileobj(file.file, buffer)
+    try:
+        file_bytes = await file.read()
+        # Generate unique filename to avoid collisions
+        timestamp = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
+        safe_filename = re.sub(r'[^a-zA-Z0-9_.-]', '_', file.filename)
+        unique_filename = f"{timestamp}_{safe_filename}"
         
-    return {"url": f"assets/img/{file.filename}"}
+        # Upload to Supabase Storage
+        res = supabase.storage.from_("deocare-images").upload(
+            file=file_bytes,
+            path=unique_filename,
+            file_options={"content-type": file.content_type}
+        )
+        
+        # Get public URL
+        public_url = supabase.storage.from_("deocare-images").get_public_url(unique_filename)
+        
+        return {"url": public_url}
+    except Exception as e:
+        import traceback
+        traceback.print_exc()
+        raise HTTPException(status_code=500, detail=f"Gagal mengunggah gambar: {str(e)}")
 
 
 TYPO_MAP = {
