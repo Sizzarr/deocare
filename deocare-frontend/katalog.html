@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katalog - Deocare 명반°</title>
+  <meta name="description" content="Katalog produk Deocare 명반°: spray series, batu tawas, dan roll crystal." />
+  <link rel="stylesheet" href="css/style.css?v=7">
+</head>
+<body class="catalog-page">
+
+  <nav class="navbar home-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand nav-brand-img" aria-label="Deocare Home">
+        <img src="assets/img/logo-deo-top.png" alt="Deocare 명반 Care">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">☰</button>
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link active">Katalog</a>
+        <a href="tentang.html" class="nav-link">Tentang</a>
+        <a href="rekomendasi.html" class="nav-link">Deo Asisten</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="catalog-main">
+    <div class="catalog-container">
+      <aside class="catalog-filter-panel" aria-label="Filter katalog">
+        <div class="filter-block category-block">
+          <h2>Kategori</h2>
+          <button type="button" class="category-link active" data-category="">Semua Produk</button>
+          <button type="button" class="category-link" data-category="spray">Spray Series</button>
+          <button type="button" class="category-link" data-category="batu">Batu Tawas</button>
+          <button type="button" class="category-link" data-category="roll">Roll Crystal</button>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-heading-row">
+          <span class="filter-funnel" aria-hidden="true"></span>
+          <h2>Filter</h2>
+        </div>
+
+        <div class="filter-block">
+          <h3>Aroma</h3>
+          <label class="filter-check"><input type="checkbox" id="aromaAll" checked> <span>Semua Aroma</span></label>
+          <label class="filter-check"><input type="checkbox" name="aroma" value="lavender"> <span>Lavender</span></label>
+          <label class="filter-check"><input type="checkbox" name="aroma" value="vanilla"> <span>Vanilla</span></label>
+          <label class="filter-check"><input type="checkbox" name="aroma" value="original"> <span>Original</span></label>
+          <label class="filter-check"><input type="checkbox" name="aroma" value="swifty"> <span>Swifty</span></label>
+          <label class="filter-check"><input type="checkbox" name="aroma" value="black opium"> <span>Black Opium</span></label>
+          <label class="filter-check"><input type="checkbox" name="aroma" value="baby powder"> <span>Baby Powder</span></label>
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-block">
+          <h3>Batas Harga</h3>
+          <input type="number" id="priceMin" class="price-input" placeholder="Rp MIN" min="0">
+          <div class="price-separator" aria-hidden="true"></div>
+          <input type="number" id="priceMax" class="price-input" placeholder="Rp MAX" min="0">
+        </div>
+
+        <div class="filter-divider"></div>
+
+        <div class="filter-block">
+          <h3>Kondisi Kulit & Kebutuhan</h3>
+          <label class="filter-check"><input type="checkbox" name="skin" value="sensitif"> <span>Kulit Sensitif</span></label>
+          <label class="filter-check"><input type="checkbox" name="skin" value="berbulu"> <span>Kulit Berbulu Lebat</span></label>
+          <label class="filter-check"><input type="checkbox" name="skin" value="gelap"> <span>Ketiak Gelap / Mencerahkan</span></label>
+          <label class="filter-check"><input type="checkbox" name="skin" value="keringat"> <span>Keringat Berlebih</span></label>
+        </div>
+
+        <button type="button" id="clearFilters" class="clear-filter-btn">Hapus Semua</button>
+      </aside>
+
+      <section class="catalog-products-area" aria-label="Daftar produk">
+        <h1 class="catalog-title">Katalog</h1>
+
+        <div class="catalog-toolbar">
+          <p id="productCount" class="product-count">Menampilkan 0 produk</p>
+          <div class="sort-row">
+            <label for="sortSelect">Urutkan</label>
+            <select id="sortSelect" class="sort-select">
+              <option value="terbaru">Terbaru</option>
+              <option value="nama">Nama A-Z</option>
+              <option value="harga_terendah">Harga Terendah</option>
+              <option value="harga_tertinggi">Harga Tertinggi</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="productNotice" class="catalog-notice d-none"></div>
+        <div id="loading" class="catalog-loading">Memuat produk...</div>
+        <div id="productList" class="catalog-product-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="home-footer catalog-footer">
+    <div class="container home-footer-grid">
+      <div class="footer-brand-area">
+        <a href="index.html" class="footer-logo-img" aria-label="Deocare Home">
+          <img src="assets/img/logo-deo-footer.png" alt="Deocare 명반 Care">
+        </a>
+        <p>Perlindungan Alami<br>Nyaman Setiap Hari</p>
+      </div>
+      <div>
+        <h3>Navigasi</h3>
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div>
+        <h3>Hubungi Kami</h3>
+        <a href="https://wa.me/62895324076993" target="_blank" rel="noopener" class="icon-link">
+          <img src="assets/img/logo-wa.png" alt="WhatsApp"> 0895-3240-76993
+        </a>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div class="social-row">
+          <a href="https://shopee.co.id/-DEOCARE-MYEONGBAN-Deodorant-Tawas-Natural-Spray-100-ml-Organik-Alami-Ketiak-Mengatasi-Bau-Badan-i.118068309.4971998857?xptdk=0be55d09-9994-4c6a-b2ca-a632b6962521" target="_blank" rel="noopener" aria-label="Shopee"><img src="assets/img/logo-shopee.png" alt="Shopee"></a>
+          <a href="https://www.instagram.com/deocare.myeongban?igsh=ZzQwMmxpZ3M3NnRj" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="assets/img/logo-instagram.png" alt="Instagram"></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/katalog.js?v=11"></script>
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const navMenu = document.getElementById('navMenu');
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', function() {
+        navMenu.classList.toggle('open');
+      });
+    }
+  </script>
+</body>
+</html>

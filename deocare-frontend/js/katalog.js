@@ -1,0 +1,364 @@
+const productList = document.getElementById("productList");
+const loading = document.getElementById("loading");
+const productCount = document.getElementById("productCount");
+const productNotice = document.getElementById("productNotice");
+const sortSelect = document.getElementById("sortSelect");
+const priceMin = document.getElementById("priceMin");
+const priceMax = document.getElementById("priceMax");
+const clearFilters = document.getElementById("clearFilters");
+const aromaAll = document.getElementById("aromaAll");
+const categoryLinks = document.querySelectorAll(".category-link");
+const aromaChecks = document.querySelectorAll('input[name="aroma"]');
+const skinChecks = document.querySelectorAll('input[name="skin"]');
+
+const SHOPEE_URL = "https://shopee.co.id/-DEOCARE-MYEONGBAN-Deodorant-Tawas-Natural-Spray-100-ml-Organik-Alami-Ketiak-Mengatasi-Bau-Badan-i.118068309.4971998857?xptdk=0be55d09-9994-4c6a-b2ca-a632b6962521";
+
+const LOCAL_IMAGES = {
+  lavender: "assets/img/product-lavender.png",
+  blackOpium: "assets/img/product-black-opium.png",
+  swifty: "assets/img/product-swifty.png",
+  original: "assets/img/product-original.png",
+  batuTawas: "assets/img/product-batu-tawas.png",
+  batuTawasBunga: "assets/img/product-batu-tawas-bunga.png",
+  batuTawasSegar: "assets/img/product-batu-tawas-segar.png",
+  rollCrystal: "assets/img/product-roll-crystal.png",
+  vanilla: "assets/img/product-vanilla.png",
+  babyPowder: "assets/img/product-baby-powder.png",
+  default: "assets/img/lavender-main.png"
+};
+
+const FALLBACK_PRODUCTS = [
+  {
+    id: 4,
+    nama_produk: "Spray Lavender",
+    jenis_produk: "Spray",
+    aroma: "Lavender",
+    harga: 11500,
+    batasan_harga: "sedang",
+    kondisi_kulit: "sensitif, keringat berlebih",
+    keterangan: "Aroma floral lembut untuk rasa segar dan tenang sepanjang hari.",
+    shopee_url: SHOPEE_URL
+  },
+  {
+    id: 5,
+    nama_produk: "Spray Black Opium",
+    jenis_produk: "Spray",
+    aroma: "Black Opium",
+    harga: 11500,
+    batasan_harga: "sedang",
+    kondisi_kulit: "keringat berlebih",
+    keterangan: "Aroma elegan dengan karakter bold untuk aktivitas yang lebih percaya diri.",
+    shopee_url: SHOPEE_URL
+  },
+  {
+    id: 1,
+    nama_produk: "Spray Swifty",
+    jenis_produk: "Spray",
+    aroma: "Swifty",
+    harga: 11500,
+    batasan_harga: "sedang",
+    kondisi_kulit: "keringat berlebih",
+    keterangan: "Aroma segar dan ringan, cocok untuk penggunaan harian.",
+    shopee_url: SHOPEE_URL
+  },
+  {
+    id: 6,
+    nama_produk: "Spray Original",
+    jenis_produk: "Spray",
+    aroma: "Original",
+    harga: 11500,
+    batasan_harga: "sedang",
+    kondisi_kulit: "sensitif",
+    keterangan: "Pilihan non-fragrance untuk kamu yang suka aroma lebih natural.",
+    shopee_url: SHOPEE_URL
+  },
+  {
+    id: 7,
+    nama_produk: "Batu Tawas Alam",
+    jenis_produk: "Batu Tawas",
+    aroma: "Original",
+    harga: 7000,
+    batasan_harga: "murah",
+    kondisi_kulit: "sensitif, ketiak gelap, keringat berlebih",
+    keterangan: "Tawas natural sederhana untuk membantu mengontrol bau badan.",
+    shopee_url: SHOPEE_URL
+  },
+  {
+    id: 9,
+    nama_produk: "Roll Crystal Original",
+    jenis_produk: "Roll Crystal",
+    aroma: "Original",
+    harga: 20000,
+    batasan_harga: "mahal",
+    kondisi_kulit: "sensitif, ketiak gelap",
+    keterangan: "Crystal deodorant praktis dengan desain ringkas dan mudah dibawa.",
+    shopee_url: SHOPEE_URL
+  }
+];
+
+let allProducts = [];
+let activeCategory = "";
+let originalOrder = new Map();
+
+function getName(product) {
+  const fullName = product.nama_produk || product.nama || product.name || "Produk Deocare";
+  const jenis = (product.jenis_produk || "").toLowerCase();
+  const aroma = (product.aroma || "");
+  
+  if (jenis.includes("spray")) {
+    if (aroma.toLowerCase().includes("original") || aroma.toLowerCase().includes("non")) return "Spray Original";
+    return `Spray ${aroma}`;
+  }
+  if (jenis.includes("batu") || fullName.toLowerCase().includes("batu tawas")) {
+    return `Batu Tawas ${aroma}`;
+  }
+  if (jenis.includes("roll") || fullName.toLowerCase().includes("roll")) {
+    return "Roll Crystal Original";
+  }
+  
+  return fullName;
+}
+
+function getJenis(product) {
+  return product.jenis_produk || product.jenis || product.kategori || "Produk";
+}
+
+function getAroma(product) {
+  return product.aroma || product.varian || "";
+}
+
+function getSkin(product) {
+  return product.kondisi_kulit || product.jenis_kulit || product.kebutuhan_kulit || "";
+}
+
+function getDescription(product) {
+  return product.keterangan || product.deskripsi_display || product.deskripsi || product.manfaat || "Produk Deocare berbahan dasar tawas.";
+}
+
+function getPrice(product) {
+  const value = Number(product.harga || product.price || 0);
+  return Number.isFinite(value) ? value : 0;
+}
+
+function getProductId(product) {
+  return product.id || product.product_id || "";
+}
+
+function getBuyUrl(product) {
+  return product.shopee_url || product.link_shopee || product.link_produk || SHOPEE_URL;
+}
+
+function getProductImage(product) {
+  const image = product.gambar_url || product.image_url || product.gambar || "";
+  if (image && image !== "placeholder-canva.jpg") {
+    if (image.startsWith("http") || image.startsWith("assets/") || image.startsWith("./") || image.startsWith("../")) {
+      return image;
+    }
+  }
+
+  const key = `${getName(product)} ${getJenis(product)} ${getAroma(product)}`.toLowerCase();
+  if (key.includes("black") || key.includes("opium")) return LOCAL_IMAGES.blackOpium;
+  if (key.includes("lavender")) return LOCAL_IMAGES.lavender;
+  if (key.includes("swifty")) return LOCAL_IMAGES.swifty;
+  if (key.includes("vanilla")) return LOCAL_IMAGES.vanilla;
+  if (key.includes("baby") || key.includes("powder")) return LOCAL_IMAGES.babyPowder;
+  if (key.includes("roll") || key.includes("crystal")) return LOCAL_IMAGES.rollCrystal;
+  if (key.includes("batu") || key.includes("tawas")) {
+    if (key.includes("bunga")) return LOCAL_IMAGES.batuTawasBunga;
+    if (key.includes("segar")) return LOCAL_IMAGES.batuTawasSegar;
+    return LOCAL_IMAGES.batuTawas;
+  }
+  if (key.includes("original")) return LOCAL_IMAGES.original;
+  return LOCAL_IMAGES.default;
+}
+
+function formatPrice(value) {
+  const numberValue = Number(value || 0);
+  return `Rp ${numberValue.toLocaleString("id-ID")}`;
+}
+
+async function fetchProducts() {
+  try {
+    const response = await fetch(`${API_BASE_URL}/products`);
+    const data = await response.json();
+
+    if (!response.ok) {
+      throw new Error(data.detail || "Gagal memuat produk.");
+    }
+
+    allProducts = data.data || [];
+    productNotice.classList.add("d-none");
+  } catch (error) {
+    allProducts = FALLBACK_PRODUCTS;
+    productNotice.textContent = "Backend belum terbaca, jadi katalog menampilkan data contoh agar tampilan tetap bisa dicek.";
+    productNotice.classList.remove("d-none");
+  } finally {
+    originalOrder = new Map(allProducts.map((product, index) => [product, index]));
+    loading.classList.add("d-none");
+    applyFilters();
+  }
+}
+
+function renderProducts(products) {
+  productCount.textContent = `Menampilkan ${products.length} produk`;
+
+  if (!products || products.length === 0) {
+    productList.innerHTML = `
+      <div class="catalog-empty">
+        Produk tidak ditemukan. Coba hapus beberapa filter.
+      </div>
+    `;
+    return;
+  }
+
+  productList.innerHTML = products.map(product => {
+    const productId = getProductId(product);
+    const detailUrl = productId ? `detail.html?id=${encodeURIComponent(productId)}` : "detail.html";
+    const imageUrl = getProductImage(product);
+    const productName = getName(product);
+    const description = getDescription(product);
+    const buyUrl = getBuyUrl(product);
+
+    return `
+      <article class="catalog-product-card">
+        <a href="${detailUrl}" class="catalog-img-link" aria-label="Lihat detail ${escapeHTML(productName)}">
+          <img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(productName)}" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';">
+        </a>
+
+        <div class="catalog-product-body">
+          <h2><a href="${detailUrl}">${escapeHTML(productName)}</a></h2>
+          <div class="catalog-product-bottom">
+            <strong>${formatPrice(getPrice(product))}</strong>
+            <a href="${escapeHTML(buyUrl)}" target="_blank" rel="noopener" class="catalog-buy-btn" aria-label="Beli ${escapeHTML(productName)}">
+              <span class="cart-symbol" aria-hidden="true">🛒</span> Beli
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+function applyFilters() {
+  const selectedAromas = Array.from(aromaChecks)
+    .filter(input => input.checked)
+    .map(input => input.value.toLowerCase());
+  const selectedSkins = Array.from(skinChecks)
+    .filter(input => input.checked)
+    .map(input => input.value.toLowerCase());
+  const minPrice = Number(priceMin.value || 0);
+  const maxPrice = Number(priceMax.value || 0);
+
+  let filteredProducts = allProducts.filter(product => {
+    const text = `${getName(product)} ${getJenis(product)} ${getAroma(product)} ${getDescription(product)} ${getSkin(product)} ${product.batasan_harga || ""}`.toLowerCase();
+    const price = getPrice(product);
+
+    const matchCategory = !activeCategory || matchCategoryValue(text, activeCategory);
+    const matchAroma = selectedAromas.length === 0 || selectedAromas.some(aroma => text.includes(aroma));
+    const matchSkin = selectedSkins.length === 0 || selectedSkins.some(skin => {
+      const skinDesc = getSkin(product).toLowerCase();
+      const desc = getDescription(product).toLowerCase();
+      
+      if (skin === "sensitif") {
+        if (skinDesc.includes("tidak") && skinDesc.includes("sensitif")) return false;
+        return true;
+      }
+      if (skin === "berbulu") {
+        if (skinDesc.includes("tidak") && skinDesc.includes("berbulu")) return false;
+        return true;
+      }
+      if (skin === "gelap") {
+        return desc.includes("ketiak gelap") || desc.includes("memutihkan") || skinDesc.includes("ketiak gelap") || skinDesc.includes("semua");
+      }
+      if (skin === "keringat") {
+        return desc.includes("keringat") || skinDesc.includes("keringat") || skinDesc.includes("semua");
+      }
+      
+      return text.includes(skin);
+    });
+    const matchMin = minPrice ? price >= minPrice : true;
+    const matchMax = maxPrice ? price <= maxPrice : true;
+
+    return matchCategory && matchAroma && matchSkin && matchMin && matchMax;
+  });
+
+  filteredProducts = sortProducts(filteredProducts);
+  renderProducts(filteredProducts);
+}
+
+function matchCategoryValue(text, category) {
+  if (category === "spray") return text.includes("spray");
+  if (category === "batu") return text.includes("batu") || text.includes("tawas");
+  if (category === "roll") return text.includes("roll") || text.includes("crystal");
+  return true;
+}
+
+function sortProducts(products) {
+  const sortValue = sortSelect.value;
+  const copy = [...products];
+
+  if (sortValue === "nama") {
+    return copy.sort((a, b) => getName(a).localeCompare(getName(b), "id"));
+  }
+  if (sortValue === "harga_terendah") {
+    return copy.sort((a, b) => getPrice(a) - getPrice(b));
+  }
+  if (sortValue === "harga_tertinggi") {
+    return copy.sort((a, b) => getPrice(b) - getPrice(a));
+  }
+
+  return copy.sort((a, b) => (originalOrder.get(a) || 0) - (originalOrder.get(b) || 0));
+}
+
+function resetFilters() {
+  activeCategory = "";
+  categoryLinks.forEach(button => button.classList.toggle("active", button.dataset.category === ""));
+  aromaAll.checked = true;
+  aromaChecks.forEach(input => input.checked = false);
+  skinChecks.forEach(input => input.checked = false);
+  priceMin.value = "";
+  priceMax.value = "";
+  sortSelect.value = "terbaru";
+  applyFilters();
+}
+
+function escapeHTML(value) {
+  return String(value ?? "")
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+categoryLinks.forEach(button => {
+  button.addEventListener("click", () => {
+    activeCategory = button.dataset.category || "";
+    categoryLinks.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+    applyFilters();
+  });
+});
+
+aromaAll.addEventListener("change", () => {
+  if (aromaAll.checked) {
+    aromaChecks.forEach(input => input.checked = false);
+  }
+  applyFilters();
+});
+
+aromaChecks.forEach(input => {
+  input.addEventListener("change", () => {
+    if (input.checked) aromaAll.checked = false;
+    if (Array.from(aromaChecks).every(item => !item.checked)) aromaAll.checked = true;
+    applyFilters();
+  });
+});
+
+skinChecks.forEach(input => input.addEventListener("change", applyFilters));
+priceMin.addEventListener("input", applyFilters);
+priceMax.addEventListener("input", applyFilters);
+sortSelect.addEventListener("change", applyFilters);
+clearFilters.addEventListener("click", resetFilters);
+
+fetchProducts();

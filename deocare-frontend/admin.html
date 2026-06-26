@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel - Deocare 명반°</title>
+  <link rel="stylesheet" href="css/style.css?v=12">
+</head>
+<body class="admin-page">
+
+  <!-- LOGIN SECTION -->
+  <div id="loginSection" class="login-wrapper" style="position: relative;">
+    <a href="index.html" class="btn btn-outline" style="position: absolute; top: 32px; left: 32px; display: inline-flex; align-items: center; gap: 8px; text-decoration: none; padding: 8px 20px; border-radius: 30px; font-size: 14px;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Kembali ke Website
+    </a>
+    <div class="card" style="width: 100%; max-width: 400px; margin: 20px;">
+      <div style="text-align: center; margin-bottom: 24px;">
+        <img src="assets/img/logo-deo-top.png" alt="Deocare" style="max-height: 40px; margin-bottom: 16px;">
+        <h2>Admin Login</h2>
+      </div>
+      <div id="loginError" class="admin-toast admin-toast-error d-none" style="position: static; margin-bottom: 16px; transform: none; width: 100%;"></div>
+      <form id="loginForm">
+        <div class="form-group mb-3">
+          <label style="display: block; font-weight: bold; margin-bottom: 8px;">Username</label>
+          <input type="text" id="username" class="admin-input" required autocomplete="username">
+        </div>
+        <div class="form-group mb-4">
+          <label style="display: block; font-weight: bold; margin-bottom: 8px;">Password</label>
+          <input type="password" id="password" class="admin-input" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Masuk</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- DASHBOARD SECTION -->
+  <div id="dashboardSection" class="admin-layout d-none">
+    
+    <!-- SIDEBAR -->
+    <aside class="admin-sidebar" id="adminSidebar">
+      <div class="admin-sidebar-header">
+        <a href="index.html" style="display: block; text-align: center;">
+          <img src="assets/img/logo-deo-top.png" alt="Deocare" style="max-height: 36px;">
+        </a>
+      </div>
+      
+      <div class="admin-sidebar-menu">
+        <p class="admin-sidebar-title">MENU UTAMA</p>
+        <button class="admin-tab active" data-target="tabProducts">
+          <img src="assets/img/icon-kontrol-bau-badan.png" style="width: 20px; filter: grayscale(100%);"> 
+          Katalog Produk
+        </button>
+        <button class="admin-tab" data-target="tabHistory">
+          <img src="assets/img/icon-bahan-natural.png" style="width: 20px; filter: grayscale(100%);"> 
+          Riwayat Perubahan
+        </button>
+      </div>
+
+      <div class="admin-sidebar-footer">
+        <div style="display: flex; align-items: center; gap: 12px; margin-bottom: 16px;">
+          <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--primary-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">AD</div>
+          <div>
+            <p style="margin: 0; font-weight: bold; font-size: 14px; color: var(--text-heading);">Administrator</p>
+            <p style="margin: 0; font-size: 12px; color: var(--text-muted);">Deocare System</p>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn btn-outline" style="width: 100%; border-color: #e55353; color: #e55353;">Logout</button>
+      </div>
+    </aside>
+
+    <!-- MAIN CONTENT -->
+    <main class="admin-main">
+      <header class="admin-main-header">
+        <h2 id="pageTitle" style="margin: 0; font-size: 24px;">Katalog Produk</h2>
+      </header>
+      
+      <div class="admin-main-content">
+        <!-- TAB PRODUCTS -->
+        <div id="tabProducts" class="admin-tab-content active">
+          <div class="d-flex justify-content-between align-items-center mb-4" style="display: flex; justify-content: space-between;">
+            <p style="color: var(--text-muted); margin: 0;">Kelola semua produk Deocare Myeongban di sini.</p>
+            <button id="btnAddProduct" class="btn btn-primary">+ Tambah Produk</button>
+          </div>
+          <div class="card" style="padding: 0; overflow-x: auto;">
+            <table class="admin-table w-100">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Gambar</th>
+                  <th>Nama Produk</th>
+                  <th>Jenis & Aroma</th>
+                  <th>Harga</th>
+                  <th style="text-align: right;">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="productTbody">
+                <tr><td colspan="6" class="text-center py-4" style="text-align: center; padding: 20px;">Memuat data...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- TAB HISTORY -->
+        <div id="tabHistory" class="admin-tab-content d-none">
+          <div class="mb-4">
+            <p style="color: var(--text-muted); margin: 0;">Log aktivitas perubahan produk oleh sistem.</p>
+          </div>
+          <div class="card" style="padding: 0; overflow-x: auto;">
+            <table class="admin-table w-100">
+              <thead>
+                <tr>
+                  <th>Waktu</th>
+                  <th>Admin</th>
+                  <th>Aksi</th>
+                  <th>Produk</th>
+                  <th>Detail Perubahan</th>
+                </tr>
+              </thead>
+              <tbody id="historyTbody">
+                <tr><td colspan="5" class="text-center py-4" style="text-align: center; padding: 20px;">Memuat riwayat...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL FORM PRODUK -->
+  <div id="productModal" class="admin-modal-overlay d-none">
+    <div class="admin-modal">
+      <div class="admin-modal-header">
+        <h3 id="modalTitle">Tambah Produk</h3>
+        <button class="admin-modal-close" id="modalClose">&times;</button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="productForm">
+          <input type="hidden" id="formId">
+          <div class="grid-2 gap-3 mb-3">
+            <div>
+              <label>Nama Produk *</label>
+              <input type="text" id="formNama" class="admin-input" required>
+            </div>
+            <div>
+              <label>Harga (Rp) *</label>
+              <input type="number" id="formHarga" class="admin-input" required>
+            </div>
+          </div>
+          <div class="grid-2 gap-3 mb-3">
+            <div>
+              <label>Kategori</label>
+              <input type="text" id="formKategori" class="admin-input" value="Perawatan Tubuh, Deodoran">
+            </div>
+            <div>
+              <label>Jenis Produk</label>
+              <input type="text" id="formJenis" class="admin-input" placeholder="Spray / Roll / Batu Tawas">
+            </div>
+          </div>
+          <div class="grid-2 gap-3 mb-3">
+            <div>
+              <label>Aroma</label>
+              <input type="text" id="formAroma" class="admin-input">
+            </div>
+            <div>
+              <label>Batasan Harga</label>
+              <select id="formBatasan" class="admin-input">
+                <option value="murah">Murah</option>
+                <option value="sedang">Sedang</option>
+                <option value="mahal">Mahal</option>
+              </select>
+            </div>
+          </div>
+          <div class="mb-3">
+            <label>Manfaat</label>
+            <textarea id="formManfaat" class="admin-input" rows="2"></textarea>
+          </div>
+          <div class="mb-3">
+            <label>Komposisi</label>
+            <textarea id="formKomposisi" class="admin-input" rows="2"></textarea>
+          </div>
+          <div class="mb-3">
+            <label>Kondisi Kulit</label>
+            <input type="text" id="formKondisi" class="admin-input" placeholder="Semua jenis kulit / Tidak untuk kulit sensitif">
+          </div>
+          <div class="mb-3">
+            <label>Keterangan Lengkap</label>
+            <textarea id="formKeterangan" class="admin-input" rows="3"></textarea>
+          </div>
+          <div class="mb-3">
+            <label>Upload Gambar</label>
+            <input type="file" id="formGambarFile" class="admin-input" accept="image/png, image/jpeg, image/jpg" style="padding: 10px;">
+            <input type="hidden" id="formGambarUrl">
+            <small style="color: var(--text-muted); display: block; margin-top: 4px;">Biarkan kosong jika tidak ingin mengubah gambar.</small>
+          </div>
+          <div class="mb-4">
+            <label>Link Shopee</label>
+            <input type="text" id="formShopee" class="admin-input" placeholder="https://shopee.co.id/...">
+          </div>
+          <div class="d-flex justify-content-end gap-2" style="display: flex; justify-content: flex-end;">
+            <button type="button" class="btn btn-outline" id="btnCancel" style="margin-right: 12px;">Batal</button>
+            <button type="submit" class="btn btn-primary" id="btnSave">Simpan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div id="toastNotif" class="admin-toast d-none"></div>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,33 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.ruff_cache/
+
+# Environments & Secrets (DILARANG UPLOAD)
+venv/
+env/
+ENV/
+.env
+.env.*
+secrets.json
+
+# Node/NPM (Jika ada)
+node_modules/
+package-lock.json
+
+# Log & Temp Files
+*.log
+pyright_errors.txt
+
+# IDE / Editor
+.vscode/
+.idea/
+
+# OS / Sistem
+.DS_Store
+Thumbs.db
+
+# Scripts Pribadi
+GK-CLAUDE-CODE-CLI.bat

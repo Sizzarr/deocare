@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Detail Produk - Deocare 명반°</title>
+  <meta name="description" content="Detail produk Deocare 명반°: informasi lengkap tentang deodoran natural berbahan dasar tawas." />
+  <link rel="stylesheet" href="css/style.css?v=2">
+</head>
+<body>
+
+  <!-- Navbar (identical to all pages) -->
+  <nav class="navbar home-navbar">
+    <div class="container nav-container">
+      <a href="index.html" class="nav-brand nav-brand-img" aria-label="Deocare Home">
+        <img src="assets/img/logo-deo-top.png" alt="Deocare 명반 Care">
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Buka menu">☰</button>
+      <div class="nav-menu" id="navMenu">
+        <a href="index.html" class="nav-link">Beranda</a>
+        <a href="katalog.html" class="nav-link">Katalog</a>
+        <a href="tentang.html" class="nav-link">Tentang</a>
+        <a href="rekomendasi.html" class="nav-link">Deo Asisten</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Detail Area -->
+  <section class="section" style="background: var(--bg-color); min-height: 80vh;">
+    <div class="container">
+      <div id="loading" class="text-center" style="padding: 48px 0; color: var(--text-muted);">
+        Memuat detail produk...
+      </div>
+      
+      <div id="detailContainer" class="d-none">
+        <!-- Disisipkan via detail.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer (identical to all pages) -->
+  <footer class="home-footer">
+    <div class="container home-footer-grid">
+      <div class="footer-brand-area">
+        <a href="index.html" class="footer-logo-img" aria-label="Deocare Home">
+          <img src="assets/img/logo-deo-footer.png" alt="Deocare 명반 Care">
+        </a>
+        <p>Perlindungan Alami<br>Nyaman Setiap Hari</p>
+      </div>
+      <div>
+        <h3>Navigasi</h3>
+        <a href="index.html">Beranda</a>
+        <a href="katalog.html">Katalog</a>
+        <a href="tentang.html">Tentang</a>
+        <a href="admin.html">Admin Panel</a>
+      </div>
+      <div>
+        <h3>Hubungi Kami</h3>
+        <a href="https://wa.me/62895324076993" target="_blank" rel="noopener" class="icon-link">
+          <img src="assets/img/logo-wa.png" alt="WhatsApp"> 0895-3240-76993
+        </a>
+      </div>
+      <div>
+        <h3>Ikuti Kami</h3>
+        <div class="social-row">
+          <a href="https://shopee.co.id/-DEOCARE-MYEONGBAN-Deodorant-Tawas-Natural-Spray-100-ml-Organik-Alami-Ketiak-Mengatasi-Bau-Badan-i.118068309.4971998857?xptdk=0be55d09-9994-4c6a-b2ca-a632b6962521" target="_blank" rel="noopener" aria-label="Shopee"><img src="assets/img/logo-shopee.png" alt="Shopee"></a>
+          <a href="https://www.instagram.com/deocare.myeongban?igsh=ZzQwMmxpZ3M3NnRj" aria-label="Instagram" target="_blank" rel="noopener noreferrer"><img src="assets/img/logo-instagram.png" alt="Instagram"></a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/config.js"></script>
+  <script src="js/detail.js?v=9"></script>
+  <script>
+    document.getElementById('navToggle').addEventListener('click', function() {
+      document.getElementById('navMenu').classList.toggle('open');
+    });
+  </script>
+</body>
+</html>
