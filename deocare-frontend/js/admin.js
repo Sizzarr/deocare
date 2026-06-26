@@ -248,14 +248,14 @@ function renderProducts() {
     const imgUrl = getProductImage(p);
     
     tr.innerHTML = `
-      <td>${p.id}</td>
-      <td><img src="${imgUrl}" alt="${p.nama_produk}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;"></td>
-      <td style="font-weight: 600;">${p.nama_produk}</td>
-      <td>${p.jenis_produk || "-"}<br><small style="color: #6e7782;">${p.aroma || "-"}</small></td>
+      <td>${escapeHTML(p.id)}</td>
+      <td><img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(p.nama_produk)}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;"></td>
+      <td style="font-weight: 600;">${escapeHTML(p.nama_produk)}</td>
+      <td>${escapeHTML(p.jenis_produk || "-")}<br><small style="color: #6e7782;">${escapeHTML(p.aroma || "-")}</small></td>
       <td>Rp ${Number(p.harga).toLocaleString("id-ID")}</td>
       <td style="text-align: right; white-space: nowrap;">
-        <button class="btn btn-outline btn-sm btn-edit" data-id="${p.id}">Edit</button>
-        <button class="btn btn-primary btn-sm btn-delete" data-id="${p.id}" style="background: #e55353; border-color: #e55353;">Hapus</button>
+        <button class="btn btn-outline btn-sm btn-edit" data-id="${escapeHTML(p.id)}">Edit</button>
+        <button class="btn btn-primary btn-sm btn-delete" data-id="${escapeHTML(p.id)}" style="background: #e55353; border-color: #e55353;">Hapus</button>
       </td>
     `;
     productTbody.appendChild(tr);

@@ -1,0 +1,10 @@
+{
+    "reportOptionalMemberAccess": false,
+    "reportOperatorIssue": false,
+    "reportReturnType": false,
+    "reportOptionalSubscript": false,
+    "reportIndexIssue": false,
+    "reportArgumentType": false,
+    "reportCallIssue": false,
+    "reportAttributeAccessIssue": false
+}
