@@ -203,7 +203,27 @@ async function fetchProducts() {
       throw new Error(data.detail || "Gagal memuat produk.");
     }
 
-    allProducts = data.data || [];
+    let fetchedProducts = data.data || [];
+    
+    // Kelompokkan berdasarkan jenis (Spray -> Roll -> Batu Tawas)
+    const getJenisOrder = (j) => {
+      j = (j || "").toLowerCase();
+      if (j.includes("spray")) return 1;
+      if (j.includes("roll")) return 2;
+      if (j.includes("batu") || j.includes("tawas")) return 3;
+      return 4;
+    };
+    
+    fetchedProducts.sort((a, b) => {
+      const orderA = getJenisOrder(getJenis(a));
+      const orderB = getJenisOrder(getJenis(b));
+      if (orderA !== orderB) return orderA - orderB;
+      const nameA = getName(a).toLowerCase();
+      const nameB = getName(b).toLowerCase();
+      return nameA.localeCompare(nameB);
+    });
+
+    allProducts = fetchedProducts;
     productNotice.classList.add("d-none");
   } catch (error) {
     allProducts = FALLBACK_PRODUCTS;

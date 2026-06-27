@@ -228,7 +228,27 @@ tabBtns.forEach(btn => {
 async function loadProducts() {
   try {
     const data = await fetchWithAuth("/products");
-    products = data.data || [];
+    let fetchedProducts = data.data || [];
+    
+    // Kelompokkan berdasarkan jenis (Spray -> Roll -> Batu Tawas)
+    const getJenisOrder = (j) => {
+      j = (j || "").toLowerCase();
+      if (j.includes("spray")) return 1;
+      if (j.includes("roll")) return 2;
+      if (j.includes("batu") || j.includes("tawas")) return 3;
+      return 4;
+    };
+    
+    fetchedProducts.sort((a, b) => {
+      const orderA = getJenisOrder(a.jenis_produk);
+      const orderB = getJenisOrder(b.jenis_produk);
+      if (orderA !== orderB) return orderA - orderB;
+      const nameA = (a.nama_produk || "").toLowerCase();
+      const nameB = (b.nama_produk || "").toLowerCase();
+      return nameA.localeCompare(nameB);
+    });
+
+    products = fetchedProducts;
     renderProducts();
   } catch (err) {
     showToast(err.message, true);
@@ -242,14 +262,14 @@ function renderProducts() {
     return;
   }
   
-  products.forEach(p => {
+  products.forEach((p, index) => {
     const tr = document.createElement("tr");
     
     const imgUrl = getProductImage(p);
     
     tr.innerHTML = `
-      <td>${escapeHTML(p.id)}</td>
-      <td><img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(p.nama_produk)}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px;"></td>
+      <td>${index + 1}</td>
+      <td style="text-align: center;"><img src="${escapeHTML(imgUrl)}" alt="${escapeHTML(p.nama_produk)}" style="width: 50px; height: 50px; object-fit: cover; border-radius: 8px; margin: 0 auto;"></td>
       <td style="font-weight: 600;">${escapeHTML(p.nama_produk)}</td>
       <td>${escapeHTML(p.jenis_produk || "-")}<br><small style="color: #6e7782;">${escapeHTML(p.aroma || "-")}</small></td>
       <td>Rp ${Number(p.harga).toLocaleString("id-ID")}</td>
