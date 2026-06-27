@@ -38,7 +38,9 @@
 
   <!-- DASHBOARD SECTION -->
   <div id="dashboardSection" class="admin-layout d-none">
-    
+    <!-- BACKDROP FOR MOBILE SIDEBAR -->
+    <div id="adminSidebarBackdrop" class="admin-sidebar-backdrop"></div>
+
     <!-- SIDEBAR -->
     <aside class="admin-sidebar" id="adminSidebar">
       <div class="admin-sidebar-header">
@@ -73,7 +75,12 @@
 
     <!-- MAIN CONTENT -->
     <main class="admin-main">
-      <header class="admin-main-header">
+      <header class="admin-main-header" style="display: flex; align-items: center; gap: 16px;">
+        <button id="adminSidebarToggle" class="admin-sidebar-toggle" aria-label="Toggle Menu">
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="24" height="24">
+            <path d="M3 12H21M3 6H21M3 18H21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
         <h2 id="pageTitle" style="margin: 0; font-size: 24px;">Katalog Produk</h2>
       </header>
       
@@ -213,5 +220,21 @@
 
   <script src="js/config.js"></script>
   <script src="js/admin.js"></script>
+  <script>
+    // Mobile Sidebar Toggle Logic
+    const adminSidebar = document.getElementById('adminSidebar');
+    const adminSidebarBackdrop = document.getElementById('adminSidebarBackdrop');
+    const adminSidebarToggle = document.getElementById('adminSidebarToggle');
+
+    function toggleSidebar() {
+      adminSidebar.classList.toggle('open');
+      adminSidebarBackdrop.classList.toggle('open');
+    }
+
+    if (adminSidebarToggle && adminSidebarBackdrop) {
+      adminSidebarToggle.addEventListener('click', toggleSidebar);
+      adminSidebarBackdrop.addEventListener('click', toggleSidebar);
+    }
+  </script>
 </body>
 </html>
