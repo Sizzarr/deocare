@@ -71,8 +71,14 @@ async def upload_image(file: UploadFile = File(...), admin: dict = Depends(verif
     if not file.content_type.startswith("image/"):
         raise HTTPException(status_code=400, detail="File yang diunggah harus berupa gambar")
         
+    # Validasi ukuran file (Max 5MB)
+    MAX_FILE_SIZE = 5 * 1024 * 1024 # 5MB
+    
     try:
         file_bytes = await file.read()
+        if len(file_bytes) > MAX_FILE_SIZE:
+            raise HTTPException(status_code=413, detail="Ukuran gambar maksimal 5MB. Silakan kompres gambar Anda.")
+            
         timestamp = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
         safe_filename = re.sub(r'[^a-zA-Z0-9_.-]', '_', file.filename)
         unique_filename = f"{timestamp}_{safe_filename}"

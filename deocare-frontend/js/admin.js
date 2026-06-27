@@ -438,7 +438,7 @@ function renderHistory(history) {
       let diff = [];
       for (const key in after) {
         if (after[key] !== before[key] && key !== "id" && key !== "created_at") {
-          diff.push(`<b>${key}</b>: ${before[key]} &rarr; ${after[key]}`);
+          diff.push(`<b>${escapeHTML(key)}</b>: ${escapeHTML(before[key])} &rarr; ${escapeHTML(after[key])}`);
         }
       }
       changesStr = diff.length > 0 ? diff.join("<br>") : "Tidak ada perubahan spesifik";
@@ -447,10 +447,10 @@ function renderHistory(history) {
     }
     
     tr.innerHTML = `
-      <td style="white-space: nowrap;">${dateStr}</td>
-      <td><strong>${h.admin_name}</strong></td>
+      <td style="white-space: nowrap;">${escapeHTML(dateStr)}</td>
+      <td><strong>${escapeHTML(h.admin_name)}</strong></td>
       <td>${actionBadge}</td>
-      <td>${h.product_name} <br><small style="color: #6e7782;">ID: ${h.product_id}</small></td>
+      <td>${escapeHTML(h.product_name)} <br><small style="color: #6e7782;">ID: ${escapeHTML(h.product_id)}</small></td>
       <td style="font-size: 13px; color: #444;">${changesStr}</td>
     `;
     historyTbody.appendChild(tr);
