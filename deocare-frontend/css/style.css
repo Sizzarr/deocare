@@ -2385,25 +2385,32 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
   }
   
   .hero-copy {
-    max-width: 75%;
+    max-width: 90%; /* Disesuaikan agar teks besar muat */
     margin: 0 auto; /* Tengah secara horizontal */
     text-align: center;
   }
   
   .hero-copy h1 {
-    font-size: clamp(42px, 6vw, 56px);
-    margin-bottom: 24px;
+    font-size: clamp(56px, 9vw, 84px); /* Ekstra besar */
+    margin-bottom: 28px;
   }
   
   .hero-copy p {
-    font-size: 18px;
-    margin: 0 auto 32px auto;
-    max-width: 420px; /* Batasi lebar agar melipat jadi sekitar 4 baris */
-    text-align: justify; /* Kembali rata kanan-kiri khusus tablet */
+    font-size: 24px; /* Sangat besar, naik dari 20px */
+    margin: 0 auto 36px auto;
+    max-width: 560px; /* Diperlebar agar tetap proporsional ~4 baris */
+    text-align: justify; 
   }
   
   .hero-actions {
-    justify-content: center; /* Tombol rata tengah */
+    justify-content: center;
+    gap: 24px; /* Jarak makin lebar */
+  }
+
+  .hero-actions .btn {
+    min-width: 280px; /* Tombol ekstra lebar */
+    height: 68px;     /* Tombol ekstra tinggi */
+    font-size: 22px;  /* Teks tombol ekstra besar */
   }
 }
 
@@ -2450,6 +2457,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
     max-width: 280px;
     height: 48px;
     min-width: unset;
+    font-size: 15px; /* Mengembalikan ukuran font tombol ke ukuran normal untuk mobile */
   }
 }
 
