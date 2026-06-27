@@ -2395,7 +2395,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
   }
   
   .hero-copy {
-    max-width: 90%; /* Disesuaikan agar teks besar muat */
+    max-width: 90%; /* Memaksimalkan area baca pada layar mobile */
     margin: 0 auto; /* Tengah secara horizontal */
     text-align: center;
   }
@@ -2406,7 +2406,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
   }
   
   .hero-copy p {
-    font-size: 24px; /* Sangat besar, naik dari 20px */
+    font-size: 24px; /* Ukuran font hero heading untuk mobile */
     margin: 0 auto 36px auto;
     max-width: 560px; /* Diperlebar agar tetap proporsional ~4 baris */
     text-align: justify; 
@@ -2425,7 +2425,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
     flex: 1;          /* Membagi ruang tersisa secara rata */
     height: 68px;
     font-size: 22px;
-    min-width: unset; /* Menghapus min-width agar bisa mengecil menyesuaikan container */
+    min-width: unset; /* Memungkinkan tombol merespons ukuran container mobile */
   }
 }
 
@@ -2457,22 +2457,22 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
     font-size: 15px;
     line-height: 1.5;
     margin: 0 auto 24px auto;
-    text-align: justify; /* Diubah menjadi rata kanan-kiri sesuai permintaan */
+    text-align: justify; /* Meratakan teks paragraf untuk kenyamanan membaca */
   }
 
   .hero-actions {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    width: 100%; /* Pastikan wrapper tombol memenuhi lebar penuh */
+    width: 100%; /* Mengisi penuh ruang kosong di perangkat mobile */
   }
 
   .hero-actions .btn {
     width: 100%;
-    max-width: 100%; /* Hapus batasan 280px agar tombol menyamai lebar teks persis */
+    max-width: 100%; /* Menyamakan lebar tombol dengan lebar paragraf */
     height: 48px;
     min-width: unset;
-    font-size: 15px; /* Mengembalikan ukuran font tombol ke ukuran normal untuk mobile */
+    font-size: 15px; /* Mengembalikan ukuran font tombol ke standar mobile */
   }
 }
 

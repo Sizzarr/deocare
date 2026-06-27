@@ -3,7 +3,7 @@ import logging
 from dotenv import load_dotenv
 from supabase import create_client, Client
 
-# Konfigurasi Logging (Menggantikan print)
+# Konfigurasi standard logging untuk backend
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(name)s: %(message)s",
