@@ -2414,13 +2414,18 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
   
   .hero-actions {
     justify-content: center;
-    gap: 24px; /* Jarak makin lebar */
+    gap: 24px;
+    max-width: 560px; /* Sama dengan max-width paragraf */
+    margin: 0 auto;   /* Di-center agar sejajar dengan paragraf */
+    width: 100%;
+    display: flex;
   }
 
   .hero-actions .btn {
-    min-width: 280px; /* Tombol ekstra lebar */
-    height: 68px;     /* Tombol ekstra tinggi */
-    font-size: 22px;  /* Teks tombol ekstra besar */
+    flex: 1;          /* Membagi ruang tersisa secara rata */
+    height: 68px;
+    font-size: 22px;
+    min-width: unset; /* Menghapus min-width agar bisa mengecil menyesuaikan container */
   }
 }
 
