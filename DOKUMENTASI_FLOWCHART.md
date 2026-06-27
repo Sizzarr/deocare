@@ -65,7 +65,7 @@ graph TD
     Ans1 --> Response1[Kirim Balasan Teks saja]
     
     %% Alur Rekomendasi
-    NLP3 -->|Tidak (Mencari Produk)| ML1[Muat Data Produk dari Database]
+    NLP3 -->|"Tidak (Mencari Produk)"| ML1[Muat Data Produk dari Database]
     ML1 --> ML2[Ekstraksi Fitur Teks Produk]
     ML2 --> |"Gabungkan jenis, aroma, manfaat, dll"| ML3[Proses TF-IDF Vectorization]
     
