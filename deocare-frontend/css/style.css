@@ -2398,8 +2398,8 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
   .hero-copy p {
     font-size: 18px;
     margin: 0 auto 32px auto;
-    max-width: 100%;
-    text-align: justify; /* Paragraf rata kanan kiri */
+    max-width: 420px; /* Batasi lebar agar melipat jadi sekitar 4 baris */
+    text-align: justify; /* Kembali rata kanan-kiri khusus tablet */
   }
   
   .hero-actions {
@@ -2435,7 +2435,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
     font-size: 15px;
     line-height: 1.5;
     margin: 0 auto 24px auto;
-    text-align: justify; /* Paragraf rata kanan kiri di mobile */
+    text-align: center; /* Rata tengah agar jarak antar kata tidak bolong-bolong */
   }
 
   .hero-actions {
