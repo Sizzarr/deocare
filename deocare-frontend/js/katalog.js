@@ -222,7 +222,7 @@ function renderProducts(products) {
     return `
       <article class="catalog-product-card">
         <a href="${detailUrl}" class="catalog-img-link" aria-label="Lihat detail ${escapeHTML(productName)}">
-          <img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(productName)}" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';">
+          <img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(productName)}" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';" loading="lazy" decoding="async">
         </a>
 
         <div class="catalog-product-body">
