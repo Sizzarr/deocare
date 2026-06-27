@@ -366,7 +366,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
 @media (max-width: 992px) {
   .home-hero {
     min-height: auto;
-    padding: 140px 0 380px;
+    padding: 260px 0 320px;
     background-position: 58% bottom;
     background-size: cover;
     background-image:
@@ -380,7 +380,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
 
 @media (max-width: 768px) {
   .home-hero {
-    padding: 120px 0 340px;
+    padding: 230px 0 290px;
     background-position: 62% bottom;
   }
   .hero-copy h1 { font-size: clamp(42px, 14vw, 68px); margin-bottom: 24px; }
@@ -390,7 +390,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
 
 @media (max-width: 480px) {
   .home-hero {
-    padding: 100px 0 310px;
+    padding: 190px 0 260px;
     background-position: 66% bottom;
   }
   .hero-actions { gap: 12px; }
