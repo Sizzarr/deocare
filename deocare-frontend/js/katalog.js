@@ -178,6 +178,23 @@ function formatPrice(value) {
 }
 
 async function fetchProducts() {
+  // Tampilkan 6 skeleton card sementara loading
+  const skeletons = Array(6).fill(0).map(() => `
+    <article class="catalog-product-card">
+      <div class="catalog-img-link skeleton-box" style="height: 230px;"></div>
+      <div class="catalog-product-body">
+        <h2 class="skeleton-box" style="height: 28px; width: 75%; margin-bottom: 12px; border-radius: 4px;"></h2>
+        <p class="skeleton-box" style="height: 48px; width: 100%; margin-bottom: 22px; border-radius: 4px;"></p>
+        <div class="catalog-product-bottom mt-auto">
+          <strong class="skeleton-box" style="height: 24px; width: 50%; border-radius: 4px;"></strong>
+          <div class="skeleton-box" style="height: 43px; width: 90px; border-radius: 999px;"></div>
+        </div>
+      </div>
+    </article>
+  `).join("");
+  productList.innerHTML = skeletons;
+  loading.classList.add("d-none"); // Sembunyikan teks "Memuat..." lama
+
   try {
     const response = await fetch(`${API_BASE_URL}/products`);
     const data = await response.json();
@@ -221,8 +238,8 @@ function renderProducts(products) {
 
     return `
       <article class="catalog-product-card">
-        <a href="${detailUrl}" class="catalog-img-link" aria-label="Lihat detail ${escapeHTML(productName)}">
-          <img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(productName)}" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';" loading="lazy" decoding="async">
+        <a href="${detailUrl}" class="catalog-img-link skeleton-box" aria-label="Lihat detail ${escapeHTML(productName)}">
+          <img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(productName)}" onload="this.parentElement.classList.remove('skeleton-box')" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';this.parentElement.classList.remove('skeleton-box')" loading="lazy" decoding="async">
         </a>
 
         <div class="catalog-product-body">

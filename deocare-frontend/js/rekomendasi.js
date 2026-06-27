@@ -207,8 +207,8 @@ function appendProductCards(products) {
 
     return `
       <article class="catalog-product-card" style="scroll-snap-align: start; flex: 0 0 250px; width: 250px; max-width: 85vw; display: flex; flex-direction: column;">
-        <a href="${detailUrl}" class="catalog-img-link" aria-label="Lihat detail ${escapeHTML(nama)}">
-          <img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(nama)}" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';" loading="lazy" decoding="async">
+        <a href="${detailUrl}" class="catalog-img-link skeleton-box" aria-label="Lihat detail ${escapeHTML(nama)}">
+          <img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(nama)}" onload="this.parentElement.classList.remove('skeleton-box')" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';this.parentElement.classList.remove('skeleton-box')" loading="lazy" decoding="async">
         </a>
 
         <div class="catalog-product-body" style="flex: 1; display: flex; flex-direction: column; padding: 12px;">
