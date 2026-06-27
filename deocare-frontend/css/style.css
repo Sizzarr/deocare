@@ -2435,7 +2435,7 @@ select.form-control { appearance: none; background-image: linear-gradient(45deg,
     font-size: 15px;
     line-height: 1.5;
     margin: 0 auto 24px auto;
-    text-align: center; /* Rata tengah agar jarak antar kata tidak bolong-bolong */
+    text-align: justify; /* Diubah menjadi rata kanan-kiri sesuai permintaan */
   }
 
   .hero-actions {
