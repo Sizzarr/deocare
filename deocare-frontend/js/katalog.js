@@ -378,4 +378,53 @@ priceMax.addEventListener("input", applyFilters);
 sortSelect.addEventListener("change", applyFilters);
 clearFilters.addEventListener("click", resetFilters);
 
+// Mobile Filter Toggle
+const mobileFilterToggle = document.getElementById("mobileFilterToggle");
+const catalogFilterPanel = document.querySelector(".catalog-filter-panel");
+
+function toggleFilterPanel() {
+  const isShowing = catalogFilterPanel.classList.toggle("show-filter");
+  if (isShowing) {
+    mobileFilterToggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg> Tutup Filter';
+  } else {
+    mobileFilterToggle.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg> Filter Kategori & Harga';
+  }
+}
+
+if (mobileFilterToggle && catalogFilterPanel) {
+  mobileFilterToggle.addEventListener("click", toggleFilterPanel);
+}
+
+// Custom Sort Select Logic
+const customSortSelect = document.getElementById("customSortSelect");
+if (customSortSelect) {
+  const trigger = customSortSelect.querySelector(".custom-select-trigger");
+  const options = customSortSelect.querySelectorAll(".custom-option");
+  const textElement = customSortSelect.querySelector(".custom-select-text");
+  
+  trigger.addEventListener("click", function(e) {
+    e.stopPropagation();
+    customSortSelect.classList.toggle("open");
+  });
+
+  options.forEach(option => {
+    option.addEventListener("click", function() {
+      textElement.textContent = this.textContent;
+      options.forEach(opt => opt.classList.remove("selected"));
+      this.classList.add("selected");
+      customSortSelect.classList.remove("open");
+      
+      const value = this.getAttribute("data-value");
+      sortSelect.value = value;
+      sortSelect.dispatchEvent(new Event("change"));
+    });
+  });
+
+  document.addEventListener("click", function(e) {
+    if (!customSortSelect.contains(e.target)) {
+      customSortSelect.classList.remove("open");
+    }
+  });
+}
+
 fetchProducts();

@@ -72,17 +72,36 @@
           <label class="filter-check"><input type="checkbox" name="skin" value="keringat"> <span>Keringat Berlebih</span></label>
         </div>
 
-        <button type="button" id="clearFilters" class="clear-filter-btn">Hapus Semua</button>
+        <div class="filter-actions">
+          <button type="button" id="clearFilters" class="clear-filter-btn">Hapus Semua</button>
+        </div>
       </aside>
 
       <section class="catalog-products-area" aria-label="Daftar produk">
         <h1 class="catalog-title">Katalog</h1>
 
+        <button type="button" id="mobileFilterToggle" class="mobile-filter-btn">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
+          Filter Kategori & Harga
+        </button>
+
         <div class="catalog-toolbar">
           <p id="productCount" class="product-count">Menampilkan 0 produk</p>
           <div class="sort-row">
             <label for="sortSelect">Urutkan</label>
-            <select id="sortSelect" class="sort-select">
+            <div class="custom-select-wrapper" id="customSortSelect">
+              <div class="custom-select-trigger">
+                <span class="custom-select-text">Terbaru</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+              </div>
+              <ul class="custom-options">
+                <li class="custom-option selected" data-value="terbaru">Terbaru</li>
+                <li class="custom-option" data-value="nama">Nama A-Z</li>
+                <li class="custom-option" data-value="harga_terendah">Harga Terendah</li>
+                <li class="custom-option" data-value="harga_tertinggi">Harga Tertinggi</li>
+              </ul>
+            </div>
+            <select id="sortSelect" class="sort-select" style="display:none;" aria-hidden="true">
               <option value="terbaru">Terbaru</option>
               <option value="nama">Nama A-Z</option>
               <option value="harga_terendah">Harga Terendah</option>
