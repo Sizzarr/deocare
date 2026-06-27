@@ -42,7 +42,7 @@ def chat(request: ChatRequest):
         return {
             "type": "chat",
             "intent": intent,
-            "message": "Halo, aku Deo Assistant. Aku bisa bantu kamu memilih produk Deocare yang cocok sesuai kebutuhanmu.",
+            "message": "Halo, aku Deo Asisten. Aku bisa bantu kamu memilih produk Deocare yang cocok sesuai kebutuhanmu.",
             "show_products": False,
             "products": [],
         }

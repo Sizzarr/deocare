@@ -198,8 +198,8 @@ BOT_IDENTITY_KEYWORDS = [
     "kamu itu apa",
     "ini bot apa",
     "ini chatbot apa",
-    "deo assistant itu apa",
-    "assistant itu apa",
+    "deo asisten itu apa",
+    "asisten itu apa",
     "asisten apa",
     "bot apa",
 ]
@@ -284,7 +284,7 @@ FAQ_ANSWERS = {
 
 BOT_ANSWERS = {
     "bot_identity": (
-        "Aku Deo Assistant, chatbot rekomendasi produk Deocare yang membantu mencocokkan kebutuhanmu dengan produk yang paling sesuai."
+        "Aku Deo Asisten, chatbot rekomendasi produk Deocare yang membantu mencocokkan kebutuhanmu dengan produk yang paling sesuai."
     ),
     "bot_capability": (
         "Aku bisa membantu memilih produk Deocare, menjelaskan perbedaan spray, batu tawas, dan roll crystal, "
