@@ -253,7 +253,7 @@ function renderProducts() {
       <td style="font-weight: 600;">${escapeHTML(p.nama_produk)}</td>
       <td>${escapeHTML(p.jenis_produk || "-")}<br><small style="color: #6e7782;">${escapeHTML(p.aroma || "-")}</small></td>
       <td>Rp ${Number(p.harga).toLocaleString("id-ID")}</td>
-      <td style="text-align: right; white-space: nowrap;" class="admin-action-cell">
+      <td style="white-space: nowrap;" class="admin-action-cell">
         <button class="btn btn-outline btn-sm btn-edit" data-id="${escapeHTML(p.id)}">Edit</button>
         <button class="btn btn-primary btn-sm btn-delete" data-id="${escapeHTML(p.id)}" style="background: #e55353; border-color: #e55353;">Hapus</button>
       </td>

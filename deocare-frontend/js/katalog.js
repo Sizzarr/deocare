@@ -247,7 +247,7 @@ function renderProducts(products) {
           <div class="catalog-product-bottom">
             <strong>${formatPrice(getPrice(product))}</strong>
             <a href="${escapeHTML(buyUrl)}" target="_blank" rel="noopener" class="catalog-buy-btn" aria-label="Beli ${escapeHTML(productName)}">
-              <span class="cart-symbol" aria-hidden="true">🛒</span> Beli
+              <span class="cart-symbol" aria-hidden="true">🛒</span>Beli
             </a>
           </div>
         </div>
