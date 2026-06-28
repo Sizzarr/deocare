@@ -40,7 +40,7 @@ erDiagram
 
     %% Relasi
     ADMINS ||--o{ PRODUCT_HISTORY : "membuat riwayat (admin_id)"
-    PRODUCTS ||--o{ PRODUCT_HISTORY : "memiliki riwayat (product_id)"
+    %% Relasi ke PRODUCTS sengaja tidak digambar (tidak ada garis) karena bukan Foreign Key murni
 ```
 
 ### Penjelasan Tabel:
