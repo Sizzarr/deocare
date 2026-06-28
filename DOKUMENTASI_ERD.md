@@ -5,37 +5,37 @@ Dokumen ini memuat diagram rancangan *database* relasional untuk sistem Deocare 
 ```mermaid
 erDiagram
     ADMINS {
-        integer id PK
-        varchar username "UNIQUE"
-        varchar password_hash
-        varchar role "DEFAULT 'admin'"
-        timestamp created_at
+        int4 id PK
+        text username "UNIQUE"
+        text password_hash
+        text role "DEFAULT 'admin'"
+        timestamptz created_at
     }
 
     PRODUCTS {
-        integer id PK
-        varchar nama_produk
-        varchar kategori
-        varchar jenis_produk
-        varchar aroma
+        int8 id PK
+        text nama_produk
+        text kategori
+        text jenis_produk
+        text aroma
         text manfaat
-        varchar batasan_harga
-        integer harga
+        text batasan_harga
+        int4 harga
         text komposisi
-        varchar kondisi_kulit
+        text kondisi_kulit
         text keterangan
         text gambar_url
         text shopee_url
-        timestamp created_at
+        timestamptz created_at
     }
 
     PRODUCT_HISTORY {
-        integer id PK
-        integer product_id "Bukan FK statis (mencegah Cascade Delete)"
-        integer admin_id FK "Mengacu ke ADMINS(id)"
-        varchar action
+        int4 id PK
+        int8 product_id "Bukan FK statis (mencegah Cascade Delete)"
+        int4 admin_id FK "Mengacu ke ADMINS(id)"
+        text action
         jsonb changes
-        timestamp created_at
+        timestamptz created_at
     }
 
     %% Relasi
