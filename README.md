@@ -2,6 +2,12 @@
 
 Sistem katalog produk Deocare lengkap dengan Admin Panel, integrasi Supabase, dan Chatbot Rekomendasi (menggunakan NLP TF-IDF klasik di backend Python/FastAPI).
 
+## ✨ Fitur Unggulan
+- **Stale-While-Revalidate Caching**: Memanfaatkan `localStorage` untuk merender katalog dan detail produk secara instan tanpa loading di kunjungan berikutnya.
+- **Skeleton UI**: Tampilan kerangka animasi modern untuk transisi memuat data yang lebih elegan.
+- **Admin Panel Pagination**: Mendukung pemuatan riwayat aktivitas (*history log*) secara bertahap menggunakan metode halaman.
+- **Deo Asisten**: Chatbot pintar untuk memberikan rekomendasi produk yang cocok secara spesifik berdasarkan keluhan pelanggan.
+
 ## 📂 Struktur Proyek
 Proyek ini dibagi menjadi 2 bagian utama:
 - `deocare-frontend/` (Berisi antarmuka web HTML, CSS, JS murni tanpa framework besar)
