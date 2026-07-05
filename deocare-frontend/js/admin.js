@@ -399,14 +399,34 @@ async function deleteProduct(id) {
 }
 
 // API Calls - History
-async function loadHistory() {
+let historyPage = 1;
+const historyLimit = 15;
+
+async function loadHistory(page = 1) {
   try {
-    const history = await fetchWithAuth("/admin/history");
-    renderHistory(history);
+    const skip = (page - 1) * historyLimit;
+    const response = await fetchWithAuth(`/admin/history?skip=${skip}&limit=${historyLimit}`);
+    renderHistory(response.data);
+    
+    // Update pagination UI
+    historyPage = page;
+    const totalPages = Math.ceil(response.total / historyLimit) || 1;
+    
+    document.getElementById("historyPageInfo").textContent = `Halaman ${historyPage} dari ${totalPages}`;
+    document.getElementById("btnPrevHistory").disabled = historyPage <= 1;
+    document.getElementById("btnNextHistory").disabled = historyPage >= totalPages;
   } catch (err) {
     showToast(err.message, true);
   }
 }
+
+// Attach event listeners for history pagination
+document.getElementById("btnPrevHistory")?.addEventListener("click", () => {
+  if (historyPage > 1) loadHistory(historyPage - 1);
+});
+document.getElementById("btnNextHistory")?.addEventListener("click", () => {
+  loadHistory(historyPage + 1);
+});
 
 function renderHistory(history) {
   historyTbody.innerHTML = "";

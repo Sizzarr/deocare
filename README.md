@@ -64,7 +64,7 @@ Proyek ini dibagi menjadi 2 bagian utama:
 Frontend ini tidak memerlukan Node.js atau instalasi library rumit. Anda cukup menggunakan **Live Server** (ekstensi VS Code).
 1. Buka folder `deocare-frontend` di VS Code.
 2. Klik kanan pada file `index.html` dan pilih **Open with Live Server**.
-3. Pastikan konfigurasi `API_BASE_URL` di dalam file `js/api.js` sudah mengarah ke backend Anda:
+3. Pastikan konfigurasi `API_BASE_URL` di dalam file `js/config.js` sudah mengarah ke backend Anda:
    ```javascript
    const API_BASE_URL = "http://127.0.0.1:8000";
    ```
@@ -109,7 +109,7 @@ Agar Vercel mengerti cara menjalankan Python FastAPI, buatlah sebuah file bernam
   ]
 }
 ```
-*(Catatan: Anda perlu mengubah variabel `API_BASE_URL` di `deocare-frontend/js/api.js` menjadi `/api` jika menggunakan sistem routing ini di Vercel).*
+*(Catatan: Anda perlu mengubah variabel `API_BASE_URL` di `deocare-frontend/js/config.js` menjadi `/api` jika menggunakan sistem routing ini di Vercel).*
 
 ### Langkah 2: Proses Upload (Deploy)
 1. Buat akun di [Vercel](https://vercel.com/).
@@ -153,7 +153,7 @@ Berikut adalah ringkasan daftar *endpoint* utama:
 ### Kredensial & Admin Panel
 - `POST /admin/login` - Menukarkan `username` & `password` dengan *Access Token* JWT.
 - `POST /admin/refresh` - Memperbarui token JWT.
-- `GET /admin/history` - Mengambil 50 log aktivitas terakhir (*memerlukan token*).
+- `GET /admin/history` - Mengambil log aktivitas (mendukung parameter pagination `skip` & `limit`) (*memerlukan token*).
 - `POST /admin/upload` - Mengunggah file gambar ke Supabase Storage (*memerlukan token*).
 - `POST /admin/products` - Menambahkan produk baru ke database (*memerlukan token*).
 - `PUT /admin/products/{id}` - Memperbarui data produk (*memerlukan token*).

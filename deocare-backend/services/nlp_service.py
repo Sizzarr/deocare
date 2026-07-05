@@ -439,4 +439,4 @@ def recommend_products(query: str, products: List[Dict[str, Any]], min_score: fl
         results.append(format_product(product, score, query))
 
     results = sorted(results, key=lambda item: item["score"], reverse=True)
-    return results
+    return results[:3]

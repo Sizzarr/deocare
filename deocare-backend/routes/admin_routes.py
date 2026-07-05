@@ -154,9 +154,12 @@ def delete_product(product_id: int, admin: dict = Depends(verify_token)):
         raise HTTPException(status_code=500, detail=f"Gagal menghapus produk: {str(e)}")
 
 @router.get("/history")
-def get_history(admin: dict = Depends(verify_token)):
+def get_history(skip: int = 0, limit: int = 50, admin: dict = Depends(verify_token)):
     try:
-        hist_res = supabase.table("product_history").select("*").order("created_at", desc=True).limit(50).execute()
+        count_res = supabase.table("product_history").select("id", count="exact").execute()
+        total = count_res.count if count_res.count is not None else 0
+        
+        hist_res = supabase.table("product_history").select("*").order("created_at", desc=True).range(skip, skip + limit - 1).execute()
         admins_res = supabase.table("admins").select("id, username").execute()
         
         admin_map = {a["id"]: a["username"] for a in admins_res.data}
@@ -175,6 +178,11 @@ def get_history(admin: dict = Depends(verify_token)):
             h["product_name"] = prod_name
             results.append(h)
             
-        return results
+        return {
+            "total": total,
+            "data": results,
+            "skip": skip,
+            "limit": limit
+        }
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Gagal mengambil riwayat: {str(e)}")

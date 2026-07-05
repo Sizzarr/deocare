@@ -1,5 +1,5 @@
-// GANTI URL DI BAWAH INI dengan URL dari Hugging Face Spaces Anda
-// Contoh: "https://username-deocare.hf.space"
+// GANTI URL DI BAWAH INI dengan URL dari Vercel Anda
+// Contoh: "https://deocare-api.vercel.app"
 const API_BASE_URL = "https://deocare-ez9e.vercel.app"; // URL backend Vercel kamu
 
 // Helper untuk mencegah XSS (Cross-Site Scripting)

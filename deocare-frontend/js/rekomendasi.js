@@ -93,8 +93,7 @@ async function sendMessage(message) {
         "Content-Type": "application/json"
       },
       body: JSON.stringify({
-        message: message,
-        min_score: 5.0
+        message: message
       })
     });
 

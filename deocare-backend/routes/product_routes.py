@@ -8,10 +8,6 @@ def get_products() -> List[Dict[str, Any]]:
     try:
         response = supabase.table("products").select("*").execute()
         products = response.data or []
-        
-        if not products:
-            raise HTTPException(status_code=404, detail="Data produk masih kosong")
-            
         return products
     except HTTPException:
         raise
