@@ -12,7 +12,7 @@ def recommend(request: RecommendRequest):
     results = recommend_products(
         query=request.query,
         products=products,
-        min_score=2.0, # Hardcode default min_score untuk mengamankan dari request manipulasi
+        min_score=2.0, # Menggunakan nilai default untuk mencegah manipulasi parameter
     )
 
     return {

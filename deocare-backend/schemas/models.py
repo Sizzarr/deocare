@@ -3,11 +3,11 @@ from typing import Optional
 
 class RecommendRequest(BaseModel):
     query: str
-    # min_score dicabut dari request frontend agar aman
+    # Catatan: min_score tidak diizinkan dari sisi klien (frontend) untuk keamanan
 
 class ChatRequest(BaseModel):
     message: str
-    # min_score dicabut dari request frontend agar aman
+    # Catatan: min_score tidak diizinkan dari sisi klien (frontend) untuk keamanan
 
 class LoginRequest(BaseModel):
     username: str

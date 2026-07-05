@@ -195,7 +195,7 @@ async function fetchProducts() {
     }
   }
 
-  // 2. Tampilkan Skeleton jika belum ada Cache
+  // 2. Render kerangka UI (Skeleton) selama proses pemuatan awal
   if (!hasRenderedCache) {
     const skeletons = Array(6).fill(0).map(() => `
       <article class="catalog-product-card">
