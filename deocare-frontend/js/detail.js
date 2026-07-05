@@ -53,6 +53,29 @@ async function fetchProductDetail() {
     return;
   }
 
+  const cacheKey = `deocare_product_${productId}_cache`;
+  const cachedDataStr = localStorage.getItem(cacheKey);
+  let hasRenderedCache = false;
+
+  // 1. Tampilkan dari Cache jika ada
+  if (cachedDataStr) {
+    try {
+      const productCache = JSON.parse(cachedDataStr);
+      renderProductDetail(productCache);
+      hasRenderedCache = true;
+      loading.classList.add("d-none");
+    } catch (e) {
+      console.warn("Cache rusak, memuat ulang...");
+    }
+  }
+
+  // 2. Tampilkan Skeleton jika tidak ada Cache
+  if (!hasRenderedCache) {
+    loading.classList.remove("d-none");
+    document.getElementById("detailContainer").classList.add("d-none");
+  }
+
+  // 3. Fetch data terbaru di background
   try {
     const response = await fetch(`${API_BASE_URL}/products/${productId}`);
     const product = await response.json();
@@ -61,9 +84,17 @@ async function fetchProductDetail() {
       throw new Error(product.detail || "Gagal memuat detail produk.");
     }
 
-    renderProductDetail(product);
+    const newCacheStr = JSON.stringify(product);
+    
+    // Perbarui tampilan hanya jika data berbeda atau belum dirender
+    if (newCacheStr !== cachedDataStr || !hasRenderedCache) {
+      localStorage.setItem(cacheKey, newCacheStr);
+      renderProductDetail(product);
+    }
   } catch (error) {
-    showError(error.message);
+    if (!hasRenderedCache) {
+      showError(error.message);
+    }
   } finally {
     loading.classList.add("d-none");
   }

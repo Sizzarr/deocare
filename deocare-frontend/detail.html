@@ -28,10 +28,22 @@
   <!-- Detail Area -->
   <section class="section" style="background: var(--bg-color); min-height: 80vh;">
     <div class="container">
-      <div id="loading" class="text-center" style="padding: 48px 0; color: var(--text-muted);">
-        Memuat detail produk...
+      <div id="loading">
+        <div class="grid-2" style="gap: 48px; align-items: start; margin-top: 32px;">
+          <!-- Skeleton Image -->
+          <div class="skeleton-box" style="width: 100%; aspect-ratio: 1/1; border-radius: 16px;"></div>
+          <!-- Skeleton Content -->
+          <div>
+            <div class="skeleton-box" style="height: 40px; width: 80%; margin-bottom: 16px; border-radius: 8px;"></div>
+            <div class="skeleton-box" style="height: 24px; width: 100%; margin-bottom: 8px; border-radius: 4px;"></div>
+            <div class="skeleton-box" style="height: 24px; width: 90%; margin-bottom: 24px; border-radius: 4px;"></div>
+            <div class="skeleton-box" style="height: 36px; width: 40%; margin-bottom: 32px; border-radius: 8px;"></div>
+            
+            <div class="skeleton-box" style="height: 200px; width: 100%; margin-bottom: 24px; border-radius: 12px;"></div>
+            <div class="skeleton-box" style="height: 150px; width: 100%; border-radius: 12px;"></div>
+          </div>
+        </div>
       </div>
-      
       <div id="detailContainer" class="d-none">
         <!-- Disisipkan via detail.js -->
       </div>

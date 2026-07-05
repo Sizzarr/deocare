@@ -178,23 +178,43 @@ function formatPrice(value) {
 }
 
 async function fetchProducts() {
-  // Tampilkan 6 skeleton card sementara loading
-  const skeletons = Array(6).fill(0).map(() => `
-    <article class="catalog-product-card">
-      <div class="catalog-img-link skeleton-box" style="height: 230px;"></div>
-      <div class="catalog-product-body">
-        <h2 class="skeleton-box" style="height: 28px; width: 75%; margin-bottom: 12px; border-radius: 4px;"></h2>
-        <p class="skeleton-box" style="height: 48px; width: 100%; margin-bottom: 22px; border-radius: 4px;"></p>
-        <div class="catalog-product-bottom mt-auto">
-          <strong class="skeleton-box" style="height: 24px; width: 50%; border-radius: 4px;"></strong>
-          <div class="skeleton-box" style="height: 43px; width: 90px; border-radius: 999px;"></div>
-        </div>
-      </div>
-    </article>
-  `).join("");
-  productList.innerHTML = skeletons;
-  loading.classList.add("d-none"); // Sembunyikan teks "Memuat..." lama
+  const cacheKey = "deocare_products_cache";
+  const cachedDataStr = localStorage.getItem(cacheKey);
+  let hasRenderedCache = false;
 
+  // 1. Tampilkan dari Cache jika ada
+  if (cachedDataStr) {
+    try {
+      allProducts = JSON.parse(cachedDataStr);
+      originalOrder = new Map(allProducts.map((product, index) => [product, index]));
+      applyFilters(); // Render langsung
+      hasRenderedCache = true;
+      loading.classList.add("d-none");
+    } catch (e) {
+      console.warn("Cache rusak, memuat ulang...");
+    }
+  }
+
+  // 2. Tampilkan Skeleton jika belum ada Cache
+  if (!hasRenderedCache) {
+    const skeletons = Array(6).fill(0).map(() => `
+      <article class="catalog-product-card">
+        <div class="catalog-img-link skeleton-box" style="height: 230px;"></div>
+        <div class="catalog-product-body">
+          <h2 class="skeleton-box" style="height: 28px; width: 75%; margin-bottom: 12px; border-radius: 4px;"></h2>
+          <p class="skeleton-box" style="height: 48px; width: 100%; margin-bottom: 22px; border-radius: 4px;"></p>
+          <div class="catalog-product-bottom mt-auto">
+            <strong class="skeleton-box" style="height: 24px; width: 50%; border-radius: 4px;"></strong>
+            <div class="skeleton-box" style="height: 43px; width: 90px; border-radius: 999px;"></div>
+          </div>
+        </div>
+      </article>
+    `).join("");
+    productList.innerHTML = skeletons;
+    loading.classList.add("d-none");
+  }
+
+  // 3. Fetch data terbaru di background
   try {
     const response = await fetch(`${API_BASE_URL}/products`);
     const data = await response.json();
@@ -223,16 +243,25 @@ async function fetchProducts() {
       return nameA.localeCompare(nameB);
     });
 
-    allProducts = fetchedProducts;
+    const newCacheStr = JSON.stringify(fetchedProducts);
+    
+    // Jika data dari API berbeda dengan Cache, perbarui tampilan
+    if (newCacheStr !== cachedDataStr) {
+      localStorage.setItem(cacheKey, newCacheStr);
+      allProducts = fetchedProducts;
+      originalOrder = new Map(allProducts.map((product, index) => [product, index]));
+      applyFilters();
+    }
+    
     productNotice.classList.add("d-none");
   } catch (error) {
-    allProducts = FALLBACK_PRODUCTS;
-    productNotice.textContent = "Backend belum terbaca, jadi katalog menampilkan data contoh agar tampilan tetap bisa dicek.";
-    productNotice.classList.remove("d-none");
-  } finally {
-    originalOrder = new Map(allProducts.map((product, index) => [product, index]));
-    loading.classList.add("d-none");
-    applyFilters();
+    if (!hasRenderedCache) {
+      allProducts = FALLBACK_PRODUCTS;
+      productNotice.textContent = "Backend belum terbaca, jadi katalog menampilkan data contoh agar tampilan tetap bisa dicek.";
+      productNotice.classList.remove("d-none");
+      originalOrder = new Map(allProducts.map((product, index) => [product, index]));
+      applyFilters();
+    }
   }
 }
 

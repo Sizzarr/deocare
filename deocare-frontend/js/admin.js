@@ -378,6 +378,8 @@ productForm.addEventListener("submit", async (e) => {
     });
     
     showToast(`Produk berhasil di${isEdit ? 'perbarui' : 'tambahkan'}!`);
+    localStorage.removeItem("deocare_products_cache");
+    if (isEdit) localStorage.removeItem(`deocare_product_${formId.value}_cache`);
     closeModal();
     loadProducts();
   } catch (err) {
@@ -392,6 +394,8 @@ async function deleteProduct(id) {
   try {
     await fetchWithAuth(`/admin/products/${id}`, { method: "DELETE" });
     showToast("Produk berhasil dihapus!");
+    localStorage.removeItem("deocare_products_cache");
+    localStorage.removeItem(`deocare_product_${id}_cache`);
     loadProducts();
   } catch (err) {
     showToast(err.message, true);
