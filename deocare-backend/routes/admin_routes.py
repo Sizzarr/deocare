@@ -1,7 +1,7 @@
 import datetime
 import bcrypt
 import re
-from fastapi import APIRouter, HTTPException, Depends, UploadFile, File
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, BackgroundTasks
 import jwt
 from core.config import supabase, JWT_SECRET, JWT_REFRESH_SECRET, JWT_ALGORITHM, logger
 from core.security import verify_token
@@ -107,18 +107,18 @@ def log_history(product_id: int, admin_id: int, action: str, changes: dict):
         logger.error(f"Gagal log history: {e}")
 
 @router.post("/products")
-def create_product(product: ProductCreate, admin: dict = Depends(verify_token)):
+def create_product(product: ProductCreate, background_tasks: BackgroundTasks, admin: dict = Depends(verify_token)):
     product_dict = dict(product)
     try:
         response = supabase.table("products").insert(product_dict).execute()
         new_product = response.data[0]
-        log_history(new_product["id"], int(admin["sub"]), "create", {"new": new_product})
+        background_tasks.add_task(log_history, new_product["id"], int(admin["sub"]), "create", {"new": new_product})
         return new_product
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Gagal menambah produk: {str(e)}")
 
 @router.put("/products/{product_id}")
-def update_product(product_id: int, product: ProductUpdate, admin: dict = Depends(verify_token)):
+def update_product(product_id: int, product: ProductUpdate, background_tasks: BackgroundTasks, admin: dict = Depends(verify_token)):
     try:
         old_res = supabase.table("products").select("*").eq("id", product_id).execute()
         if not old_res.data:
@@ -130,7 +130,7 @@ def update_product(product_id: int, product: ProductUpdate, admin: dict = Depend
         updated_product = response.data[0]
         
         changes = {"before": old_product, "after": updated_product}
-        log_history(product_id, int(admin["sub"]), "update", changes)
+        background_tasks.add_task(log_history, product_id, int(admin["sub"]), "update", changes)
         return updated_product
     except HTTPException:
         raise
@@ -138,7 +138,7 @@ def update_product(product_id: int, product: ProductUpdate, admin: dict = Depend
         raise HTTPException(status_code=500, detail=f"Gagal update produk: {str(e)}")
 
 @router.delete("/products/{product_id}")
-def delete_product(product_id: int, admin: dict = Depends(verify_token)):
+def delete_product(product_id: int, background_tasks: BackgroundTasks, admin: dict = Depends(verify_token)):
     try:
         old_res = supabase.table("products").select("*").eq("id", product_id).execute()
         if not old_res.data:
@@ -146,26 +146,29 @@ def delete_product(product_id: int, admin: dict = Depends(verify_token)):
         old_product = old_res.data[0]
         
         supabase.table("products").delete().eq("id", product_id).execute()
-        log_history(product_id, int(admin["sub"]), "delete", {"deleted": old_product})
+        background_tasks.add_task(log_history, product_id, int(admin["sub"]), "delete", {"deleted": old_product})
         return {"message": "Produk dihapus"}
     except HTTPException:
         raise
     except Exception as e:
         raise HTTPException(status_code=500, detail=f"Gagal menghapus produk: {str(e)}")
 
+ADMIN_CACHE = {}
+
 @router.get("/history")
 def get_history(skip: int = 0, limit: int = 50, admin: dict = Depends(verify_token)):
+    global ADMIN_CACHE
     try:
-        count_res = supabase.table("product_history").select("id", count="exact").execute()
-        total = count_res.count if count_res.count is not None else 0
+        hist_res = supabase.table("product_history").select("*", count="exact").order("created_at", desc=True).range(skip, skip + limit - 1).execute()
+        total = hist_res.count if hist_res.count is not None else 0
         
-        hist_res = supabase.table("product_history").select("*").order("created_at", desc=True).range(skip, skip + limit - 1).execute()
-        admins_res = supabase.table("admins").select("id, username").execute()
-        
-        admin_map = {a["id"]: a["username"] for a in admins_res.data}
+        if not ADMIN_CACHE:
+            admins_res = supabase.table("admins").select("id, username").execute()
+            ADMIN_CACHE = {a["id"]: a["username"] for a in admins_res.data}
+            
         results = []
         for h in hist_res.data:
-            h["admin_name"] = admin_map.get(h["admin_id"], f"Admin #{h['admin_id']}")
+            h["admin_name"] = ADMIN_CACHE.get(h["admin_id"], f"Admin #{h['admin_id']}")
             
             prod_name = "Unknown"
             if h["action"] == "create" and "new" in h["changes"]:
