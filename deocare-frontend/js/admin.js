@@ -1,11 +1,11 @@
 // State Management
 // v2: clear old tokens that had integer 'sub' (incompatible with PyJWT 2.13+)
-if (localStorage.getItem("deocare_token_version") !== "2") {
-  localStorage.removeItem("deocare_admin_token");
-  localStorage.setItem("deocare_token_version", "2");
+if (sessionStorage.getItem("deocare_token_version") !== "2") {
+  sessionStorage.removeItem("deocare_admin_token");
+  sessionStorage.setItem("deocare_token_version", "2");
 }
-let token = localStorage.getItem("deocare_admin_token");
-let refreshToken = localStorage.getItem("deocare_admin_refresh_token");
+let token = sessionStorage.getItem("deocare_admin_token");
+let refreshToken = sessionStorage.getItem("deocare_admin_refresh_token");
 let products = [];
 
 // DOM Elements
@@ -137,9 +137,9 @@ loginForm.addEventListener("submit", async (e) => {
     const data = await res.json();
     token = data.token;
     refreshToken = data.refresh_token;
-    localStorage.setItem("deocare_admin_token", token);
+    sessionStorage.setItem("deocare_admin_token", token);
     if (refreshToken) {
-      localStorage.setItem("deocare_admin_refresh_token", refreshToken);
+      sessionStorage.setItem("deocare_admin_refresh_token", refreshToken);
     }
     
     loginError.classList.add("d-none");
@@ -153,8 +153,8 @@ loginForm.addEventListener("submit", async (e) => {
 logoutBtn.addEventListener("click", () => {
   token = null;
   refreshToken = null;
-  localStorage.removeItem("deocare_admin_token");
-  localStorage.removeItem("deocare_admin_refresh_token");
+  sessionStorage.removeItem("deocare_admin_token");
+  sessionStorage.removeItem("deocare_admin_refresh_token");
   showLogin();
 });
 
@@ -176,7 +176,7 @@ async function fetchWithAuth(url, options = {}) {
         if (refreshRes.ok) {
           const refreshData = await refreshRes.json();
           token = refreshData.token;
-          localStorage.setItem("deocare_admin_token", token);
+          sessionStorage.setItem("deocare_admin_token", token);
           
           // Retry original request
           const newHeaders = { ...options.headers, "Authorization": `Bearer ${token}` };
