@@ -11,6 +11,7 @@ env/
 ENV/
 .env
 .env.*
+!.env.example
 secrets.json
 
 # Node/NPM (Jika ada)
