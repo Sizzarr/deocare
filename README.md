@@ -13,6 +13,47 @@ Proyek ini dibagi menjadi 2 bagian utama:
 - `deocare-frontend/` (Berisi antarmuka web HTML, CSS, JS murni tanpa framework besar)
 - `deocare-backend/` (Berisi API server menggunakan Python FastAPI)
 
+Berikut adalah struktur lengkap proyek ini:
+```text
+deocare-main/
+├── README.md
+├── database_schema.sql
+├── .gitignore
+├── deocare-backend/
+│   ├── .env.example
+│   ├── main.py
+│   ├── requirements.txt
+│   ├── vercel.json
+│   ├── core/
+│   │   ├── config.py
+│   │   └── security.py
+│   ├── data/
+│   │   └── nlp_constants.py
+│   ├── routes/
+│   │   ├── admin_routes.py
+│   │   ├── product_routes.py
+│   │   └── chat_routes.py
+│   ├── schemas/
+│   │   └── models.py
+│   └── services/
+│       └── nlp_service.py
+└── deocare-frontend/
+    ├── admin.html
+    ├── detail.html
+    ├── index.html
+    ├── katalog.html
+    ├── rekomendasi.html
+    ├── tentang.html
+    ├── css/
+    │   └── style.css
+    └── js/
+        ├── admin.js
+        ├── config.js
+        ├── detail.js
+        ├── katalog.js
+        └── rekomendasi.js
+```
+
 ---
 
 ## 🚀 Panduan Setup Lengkap
