@@ -87,44 +87,22 @@ Frontend ini tidak memerlukan Node.js atau instalasi library rumit. Anda cukup m
 
 ## 🌐 Panduan Deployment (Vercel)
 
-Karena proyek ini menggunakan arsitektur terpisah (Frontend statis & Backend FastAPI), cara termudah untuk meng-*online*-kannya secara gratis adalah dengan **Vercel**. Vercel mendukung hosting file statis (HTML/JS) dan fungsi _Serverless_ (Python) dalam satu repositori yang sama.
+Karena proyek ini menggunakan arsitektur terpisah (Frontend statis & Backend FastAPI) dalam satu repositori (Monorepo), cara termudah untuk meng-*online*-kannya adalah dengan membuat 2 proyek terpisah di **Vercel**.
 
-### Langkah 1: Persiapan Konfigurasi Vercel
-Agar Vercel mengerti cara menjalankan Python FastAPI, buatlah sebuah file bernama `vercel.json` di **folder utama proyek** dan isi dengan konfigurasi berikut:
-```json
-{
-  "builds": [
-    {
-      "src": "deocare-backend/main.py",
-      "use": "@vercel/python"
-    },
-    {
-      "src": "deocare-frontend/**",
-      "use": "@vercel/static"
-    }
-  ],
-  "routes": [
-    {
-      "src": "/api/(.*)",
-      "dest": "deocare-backend/main.py"
-    },
-    {
-      "src": "/(.*)",
-      "dest": "deocare-frontend/$1"
-    }
-  ]
-}
-```
-*(Catatan: Anda perlu mengubah variabel `API_BASE_URL` di `deocare-frontend/js/config.js` menjadi `/api` jika menggunakan sistem routing ini di Vercel).*
+### Langkah 1: Deploy Backend (FastAPI)
+1. Buat proyek baru di Vercel, lalu pilih repositori `deocare`.
+2. Pada bagian **Root Directory**, tekan tombol "Edit" dan pilih folder **`deocare-backend`**.
+3. Pada bagian **Environment Variables**, tambahkan `SUPABASE_URL`, `SUPABASE_KEY`, `JWT_SECRET`, dan `JWT_REFRESH_SECRET` (samakan nilainya dengan file `.env` lokal Anda).
+4. Klik **Deploy**. Vercel otomatis membaca `vercel.json` dan menyalakan API Anda.
+5. Catat URL Backend yang diberikan Vercel (misal: `https://deocare-backend-xxx.vercel.app`).
 
-### Langkah 2: Proses Upload (Deploy)
-1. Buat akun di [Vercel](https://vercel.com/).
-2. Hubungkan akun Vercel Anda dengan GitHub Anda.
-3. Buat *Project Baru* di Vercel, lalu pilih repositori `deocare`.
-4. Pada bagian **Environment Variables** di pengaturan Vercel, tambahkan `SUPABASE_URL`, `SUPABASE_KEY`, `JWT_SECRET`, dan `JWT_REFRESH_SECRET` (samakan nilainya dengan file `.env` lokal Anda).
-5. Klik **Deploy**.
+### Langkah 2: Deploy Frontend (HTML/JS)
+1. Buat proyek baru lagi di Vercel, pilih repositori `deocare` yang sama.
+2. Pada bagian **Root Directory**, kali ini pilih folder **`deocare-frontend`**.
+3. Klik **Deploy**.
+4. Setelah selesai, pastikan Anda mengubah variabel `API_BASE_URL` di dalam file `deocare-frontend/js/config.js` di GitHub agar mengarah ke URL Backend Vercel Anda yang baru, bukan lagi `http://127.0.0.1:8000`.
 
-Dalam 1-2 menit, aplikasi Deocare Anda sudah bisa diakses oleh seluruh dunia dengan URL khusus dari Vercel!
+Selesai! Aplikasi Deocare Anda sudah bisa diakses secara publik.
 
 ---
 
@@ -166,4 +144,4 @@ Berikut adalah ringkasan daftar *endpoint* utama:
 - `DELETE /admin/products/{id}` - Menghapus data produk (*memerlukan token*).
 
 ### Deo Asisten (Chatbot)
-- `POST /chat` - Menerima teks pesan dari pengguna (Berformat JSON: `{"message": "..."}`). Sistem NLP (TF-IDF + Cosine Similarity) akan menganalisis kecocokan pesan dengan database produk, kemudian membalas dengan teks percakapan dan 3 rekomendasi produk teratas (jika ditemukan).
+- `POST /chat` - Menerima teks pesan dari pengguna (Berformat JSON: `{"message": "..."}`). Sistem NLP (TF-IDF + Cosine Similarity) akan menganalisis kecocokan pesan dengan database produk, kemudian membalas dengan teks percakapan dan rekomendasi produk yang relevan (semua yang lolos skor kecocokan).
