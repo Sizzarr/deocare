@@ -15,19 +15,7 @@ const loginForm = document.getElementById("loginForm");
 const loginError = document.getElementById("loginError");
 const logoutBtn = document.getElementById("logoutBtn");
 
-const LOCAL_IMAGES = {
-  lavender: "assets/img/product-lavender.png",
-  blackOpium: "assets/img/product-black-opium.png",
-  swifty: "assets/img/product-swifty.png",
-  original: "assets/img/product-original.png",
-  batuTawas: "assets/img/product-batu-tawas.png",
-  batuTawasBunga: "assets/img/product-batu-tawas-bunga.png",
-  batuTawasSegar: "assets/img/product-batu-tawas-segar.png",
-  rollCrystal: "assets/img/product-roll-crystal.png",
-  vanilla: "assets/img/product-vanilla.png",
-  babyPowder: "assets/img/product-baby-powder.png",
-  default: "assets/img/lavender-main.png"
-};
+// LOCAL_IMAGES, escapeHTML, productImageByKey: lihat js/utils.js
 
 function getProductImage(product) {
   const image = product.gambar_url || "";
@@ -36,23 +24,7 @@ function getProductImage(product) {
   }
 
   const key = `${product.nama_produk || ""} ${product.jenis_produk || ""} ${product.aroma || ""}`.toLowerCase();
-  if (key.includes("black") || key.includes("opium")) return LOCAL_IMAGES.blackOpium;
-  if (key.includes("lavender")) return LOCAL_IMAGES.lavender;
-  if (key.includes("swifty")) return LOCAL_IMAGES.swifty;
-  if (key.includes("vanilla")) return LOCAL_IMAGES.vanilla;
-  if (key.includes("baby") || key.includes("powder")) return LOCAL_IMAGES.babyPowder;
-  
-  // Periksa batu tawas lebih dulu, karena bisa saja namanya "Batu Tawas Crystal"
-  if (key.includes("batu") || key.includes("tawas")) {
-    if (key.includes("bunga")) return LOCAL_IMAGES.batuTawasBunga;
-    if (key.includes("segar")) return LOCAL_IMAGES.batuTawasSegar;
-    return LOCAL_IMAGES.batuTawas;
-  }
-  if (key.includes("roll") || key.includes("crystal")) return LOCAL_IMAGES.rollCrystal;
-  
-  if (key.includes("original") || key.includes("non-fragrance")) return LOCAL_IMAGES.original;
-  
-  return LOCAL_IMAGES.default;
+  return productImageByKey(key);
 }
 
 const tabBtns = document.querySelectorAll(".admin-tab");

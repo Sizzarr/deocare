@@ -13,19 +13,7 @@ const skinChecks = document.querySelectorAll('input[name="skin"]');
 
 const SHOPEE_URL = "https://shopee.co.id/-DEOCARE-MYEONGBAN-Deodorant-Tawas-Natural-Spray-100-ml-Organik-Alami-Ketiak-Mengatasi-Bau-Badan-i.118068309.4971998857?xptdk=0be55d09-9994-4c6a-b2ca-a632b6962521";
 
-const LOCAL_IMAGES = {
-  lavender: "assets/img/product-lavender.png",
-  blackOpium: "assets/img/product-black-opium.png",
-  swifty: "assets/img/product-swifty.png",
-  original: "assets/img/product-original.png",
-  batuTawas: "assets/img/product-batu-tawas.png",
-  batuTawasBunga: "assets/img/product-batu-tawas-bunga.png",
-  batuTawasSegar: "assets/img/product-batu-tawas-segar.png",
-  rollCrystal: "assets/img/product-roll-crystal.png",
-  vanilla: "assets/img/product-vanilla.png",
-  babyPowder: "assets/img/product-baby-powder.png",
-  default: "assets/img/lavender-main.png"
-};
+// LOCAL_IMAGES & escapeHTML: lihat js/utils.js
 
 const FALLBACK_PRODUCTS = [
   {
@@ -157,19 +145,7 @@ function getProductImage(product) {
   }
 
   const key = `${getName(product)} ${getJenis(product)} ${getAroma(product)}`.toLowerCase();
-  if (key.includes("black") || key.includes("opium")) return LOCAL_IMAGES.blackOpium;
-  if (key.includes("lavender")) return LOCAL_IMAGES.lavender;
-  if (key.includes("swifty")) return LOCAL_IMAGES.swifty;
-  if (key.includes("vanilla")) return LOCAL_IMAGES.vanilla;
-  if (key.includes("baby") || key.includes("powder")) return LOCAL_IMAGES.babyPowder;
-  if (key.includes("roll") || key.includes("crystal")) return LOCAL_IMAGES.rollCrystal;
-  if (key.includes("batu") || key.includes("tawas")) {
-    if (key.includes("bunga")) return LOCAL_IMAGES.batuTawasBunga;
-    if (key.includes("segar")) return LOCAL_IMAGES.batuTawasSegar;
-    return LOCAL_IMAGES.batuTawas;
-  }
-  if (key.includes("original")) return LOCAL_IMAGES.original;
-  return LOCAL_IMAGES.default;
+  return productImageByKey(key);
 }
 
 function formatPrice(value) {
@@ -386,15 +362,6 @@ function resetFilters() {
   priceMax.value = "";
   sortSelect.value = "terbaru";
   applyFilters();
-}
-
-function escapeHTML(value) {
-  return String(value ?? "")
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#039;");
 }
 
 categoryLinks.forEach(button => {
