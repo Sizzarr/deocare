@@ -39,6 +39,11 @@ STRONG_FAQ = {
 
 RECO_HINTS = {"rekomendasi", "carikan", "saranin", "sarankan", "cari", "butuh", "mau", "pengen", "ingin"}
 
+# Kata tanya informasi: bila muncul, pesan tetap boleh dijawab template info/FAQ
+# walau mengandung kata niat (mis. "mau tanya bedanya spray dan tawas").
+INFO_QUESTION_WORDS = ["bedanya", "beda", "perbedaan", "itu apa", "apa itu", "jelaskan",
+                       "apa saja", "apa aja", "jual apa", "punya apa", "dimana"]
+
 
 def _bersih(teks: str) -> str:
     teks = str(teks or "").lower().strip()
@@ -160,6 +165,13 @@ def handle_smalltalk(message: str) -> Optional[Dict[str, Any]]:
 
     if _contains_any(text, ABOUT_KEYWORDS):
         return _jawab("about_brand", "info", BOT_ANSWERS["about_brand"])
+
+    # Permintaan rekomendasi ("mau/cari/rekomendasi ...") langsung ke mesin CBF,
+    # kecuali jelas-jelas bertanya informasi (bedanya, apa itu, dimana, dll.)
+    is_reco = any(w in RECO_HINTS for w in words)
+    wants_info = _contains_any(text, INFO_QUESTION_WORDS)
+    if is_reco and not wants_info:
+        return None
 
     if _is_table_info(text):
         return _jawab("table_info", "info", _table_info_answer(text))
