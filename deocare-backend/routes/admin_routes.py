@@ -6,6 +6,7 @@ import jwt
 from core.config import supabase, JWT_SECRET, JWT_REFRESH_SECRET, JWT_ALGORITHM, logger
 from core.security import verify_token
 from schemas.models import LoginRequest, RefreshRequest, ProductCreate, ProductUpdate
+from services import cbf_engine
 
 router = APIRouter()
 
@@ -112,6 +113,7 @@ def create_product(product: ProductCreate, background_tasks: BackgroundTasks, ad
     try:
         response = supabase.table("products").insert(product_dict).execute()
         new_product = response.data[0]
+        cbf_engine.invalidate()
         background_tasks.add_task(log_history, new_product["id"], int(admin["sub"]), "create", {"new": new_product})
         return new_product
     except Exception as e:
@@ -128,7 +130,8 @@ def update_product(product_id: int, product: ProductUpdate, background_tasks: Ba
         product_dict = dict(product)
         response = supabase.table("products").update(product_dict).eq("id", product_id).execute()
         updated_product = response.data[0]
-        
+        cbf_engine.invalidate()
+
         changes = {"before": old_product, "after": updated_product}
         background_tasks.add_task(log_history, product_id, int(admin["sub"]), "update", changes)
         return updated_product
@@ -146,6 +149,7 @@ def delete_product(product_id: int, background_tasks: BackgroundTasks, admin: di
         old_product = old_res.data[0]
         
         supabase.table("products").delete().eq("id", product_id).execute()
+        cbf_engine.invalidate()
         background_tasks.add_task(log_history, product_id, int(admin["sub"]), "delete", {"deleted": old_product})
         return {"message": "Produk dihapus"}
     except HTTPException:

@@ -31,7 +31,8 @@ def root():
     return {
         "message": "Deocare Chatbot Recommendation API berjalan",
         "endpoints": ["/products", "/products/{product_id}", "/recommend", "/chat", "/admin/*"],
-        "method": "NLP klasik + TF-IDF + Cosine Similarity tanpa API AI eksternal",
-        "fitur_tfidf": ["jenis_produk", "aroma", "manfaat", "batasan_harga", "keterangan"],
-        "rule": "Produk hanya ditampilkan jika user meminta rekomendasi. Pertanyaan umum dijawab dengan teks.",
+        "method": "CBF notebook skripsi: TF-IDF (ngram 1-2, sublinear) + Cosine Similarity, top-3",
+        "fitur_konten": ["kategori", "jenis_produk x2", "aroma x2", "manfaat", "komposisi", "kondisi_kulit x2", "nama_produk"],
+        "korpus": "katalog live Supabase + dataset riset notebook (70 produk deodoran)",
+        "rule": "Sapaan/FAQ dijawab template; pesan lain diproses mesin CBF dengan deteksi budget (maks 30rb) dan kata harga (murah/mahal).",
     }

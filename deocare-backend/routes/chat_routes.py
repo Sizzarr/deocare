@@ -1,153 +1,105 @@
+"""Endpoint chatbot Deo Asisten.
+
+Alur (sesuai rancangan produksi notebook bab 10.2):
+1. Lapisan percakapan tipis (services/conversation.py) menjawab sapaan,
+   FAQ, dan info produk memakai template.
+2. Semua pesan lain diproses mesin CBF (services/cbf_engine.py) — pipeline
+   TF-IDF + Cosine Similarity hasil port notebook penelitian — dengan
+   deteksi budget angka ("maks 30rb") dan kata harga ("murah"/"mahal").
+"""
+
+from typing import Any, Dict
+
 from fastapi import APIRouter
-from schemas.models import RecommendRequest, ChatRequest
-from services.nlp_service import detect_intent, recommend_products, get_table_info_answer, get_faq_answer
-from routes.product_routes import get_products
-from data.nlp_constants import BOT_ANSWERS
+
+from schemas.models import ChatRequest, RecommendRequest
+from services.cbf_engine import deteksi_harga, deteksi_kata_harga, get_engine
+from services.conversation import handle_smalltalk
 
 router = APIRouter()
 
+TOP_N = 3
+
+
+def _format_product(item: Dict[str, Any]) -> Dict[str, Any]:
+    p = item["product"]
+    skor_persen = round(min(item["skor"], 1.0) * 100, 2)
+    alasan = item["alasan_term"]
+    return {
+        "id": p.get("id"),
+        "sumber": p.get("sumber", "katalog"),
+        "nama_produk": p.get("nama_produk"),
+        "kategori": p.get("kategori") or "Deodoran",
+        "jenis_produk": p.get("jenis_produk"),
+        "aroma": p.get("aroma"),
+        "manfaat": p.get("manfaat"),
+        "batasan_harga": p.get("batasan_harga"),
+        "harga": p.get("harga"),
+        "komposisi": p.get("komposisi"),
+        "kondisi_kulit": p.get("kondisi_kulit"),
+        "keterangan": p.get("keterangan"),
+        "gambar_url": p.get("gambar_url"),
+        "shopee_url": p.get("shopee_url"),
+        "deskripsi_display": p.get("keterangan"),
+        "score": skor_persen,
+        "alasan": (f"Cocok karena fitur produknya paling dekat dengan kebutuhanmu "
+                   f"(term yang cocok: {alasan})." if alasan else
+                   "Cocok karena atribut produknya paling dekat dengan kebutuhan yang kamu tulis."),
+    }
+
+
+def _rekomendasi(query: str, top_n: int = TOP_N):
+    engine = get_engine()
+    harga_maks = deteksi_harga(query)
+    kata_harga = deteksi_kata_harga(query) if harga_maks is None else None
+    hasil = engine.recommend(query, top_n=top_n, harga_maks=harga_maks, kata_harga=kata_harga)
+    return hasil, harga_maks
+
+
 @router.post("/recommend")
 def recommend(request: RecommendRequest):
-    products = get_products()
-    results = recommend_products(
-        query=request.query,
-        products=products,
-        min_score=2.0, # Menggunakan nilai default untuk mencegah manipulasi parameter
-    )
-
+    hasil, _ = _rekomendasi(request.query)
+    engine = get_engine()
     return {
         "query": request.query,
-        "total_produk_dibandingkan": len(products),
-        "total_hasil": len(results),
-        "min_score": 2.0,
+        "total_produk_dibandingkan": len(engine.products),
+        "total_hasil": len(hasil),
+        "top_n": TOP_N,
         "show_products": True,
-        "results": results,
+        "results": [_format_product(h) for h in hasil],
     }
+
 
 @router.post("/chat")
 def chat(request: ChatRequest):
     message = request.message.strip()
-    intent = detect_intent(message)
 
-    if intent == "empty":
+    smalltalk = handle_smalltalk(message)
+    if smalltalk is not None:
+        return smalltalk
+
+    hasil, harga_maks = _rekomendasi(message)
+
+    if not hasil:
         return {
-            "type": "fallback",
-            "intent": intent,
-            "message": "Tulis pertanyaan atau kebutuhan produk dulu ya.",
+            "type": "clarification",
+            "intent": "recommendation",
+            "message": ("Maaf, aku belum menemukan produk yang cukup cocok. "
+                        "Coba sebutkan jenis produk, kondisi kulit, aroma, atau budget "
+                        "yang kamu inginkan, misalnya deodoran tawas untuk kulit sensitif maks 30rb."),
             "show_products": False,
             "products": [],
         }
 
-    if intent == "greeting":
-        return {
-            "type": "chat",
-            "intent": intent,
-            "message": "Halo, aku Deo Asisten. Aku bisa bantu kamu memilih produk Deocare yang cocok sesuai kebutuhanmu.",
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "thanks":
-        return {
-            "type": "chat",
-            "intent": intent,
-            "message": BOT_ANSWERS["thanks"],
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "goodbye":
-        return {
-            "type": "chat",
-            "intent": intent,
-            "message": BOT_ANSWERS["goodbye"],
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "bot_identity":
-        return {
-            "type": "info",
-            "intent": intent,
-            "message": BOT_ANSWERS["bot_identity"],
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "bot_capability":
-        return {
-            "type": "info",
-            "intent": intent,
-            "message": BOT_ANSWERS["bot_capability"],
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "bot_usage":
-        return {
-            "type": "info",
-            "intent": intent,
-            "message": BOT_ANSWERS["bot_usage"],
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "about_brand":
-        return {
-            "type": "info",
-            "intent": intent,
-            "message": "Deocare 명반° adalah deodorant natural berbahan dasar tawas yang membantu mengurangi bau badan dan membuat tubuh tetap segar saat beraktivitas.",
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "table_info":
-        return {
-            "type": "info",
-            "intent": intent,
-            "message": get_table_info_answer(message),
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "faq":
-        return {
-            "type": "faq",
-            "intent": intent,
-            "message": get_faq_answer(message),
-            "show_products": False,
-            "products": [],
-        }
-
-    if intent == "recommendation":
-        products = get_products()
-        results = recommend_products(
-            query=message,
-            products=products,
-            min_score=2.0,
-        )
-
-        if not results:
-            return {
-                "type": "clarification",
-                "intent": intent,
-                "message": "Aku belum menemukan produk yang cukup sesuai. Coba tulis lebih spesifik, misalnya deodoran murah, aroma lavender, tanpa aroma, atau untuk bau badan.",
-                "show_products": False,
-                "products": [],
-            }
-
-        return {
-            "type": "recommendation",
-            "intent": intent,
-            "message": f"Aku menemukan {len(results)} produk Deocare yang sesuai dengan kebutuhanmu.",
-            "show_products": True,
-            "products": results,
-        }
+    produk = [_format_product(h) for h in hasil]
+    ket_budget = ""
+    if harga_maks:
+        ket_budget = f" dengan budget maksimal Rp{harga_maks:,.0f}".replace(",", ".")
 
     return {
-        "type": "fallback",
-        "intent": intent,
-        "message": "Aku belum menangkap kebutuhanmu. Coba tulis lebih spesifik, misalnya ingin deodorant murah, kulit sensitif, tidak suka wangi, atau ingin spray yang praktis.",
-        "show_products": False,
-        "products": [],
+        "type": "recommendation",
+        "intent": "recommendation",
+        "message": f"Ini {len(produk)} produk{ket_budget} yang paling cocok untuk kebutuhanmu.",
+        "show_products": True,
+        "products": produk,
     }

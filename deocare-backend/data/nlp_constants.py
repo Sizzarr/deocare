@@ -1,110 +1,10 @@
-TYPO_MAP = {
-    # typo produk dan istilah umum
-    "deodorant": "deodoran",
-    "deodrant": "deodoran",
-    "deodorantnya": "deodoran",
-    "deodorannya": "deodoran",
-    "deo": "deodoran",
-    "ketek": "ketiak",
-    "ketiaknya": "ketiak",
-    "keringet": "keringat",
-    "keringetan": "keringat",
-    "keringatnya": "keringat",
-    "murh": "murah",
-    "murmer": "murah",
-    "muraaah": "murah",
-    "sensitip": "sensitif",
-    "sensitive": "sensitif",
-    "iritas": "iritasi",
-    "gatel": "gatal",
-    "gatell": "gatal",
-    "lavneder": "lavender",
-    "lavendar": "lavender",
-    "babypowder": "baby powder",
-    "blackopium": "black opium",
-    "origina": "original",
-    "fragnance": "fragrance",
-    "nonfragrance": "non fragrance",
+"""Konten template lapisan percakapan (sapaan, FAQ, info produk).
 
-    # normalisasi imbuhan dan bahasa chat
-    "produknya": "produk",
-    "produkny": "produk",
-    "jenisnya": "jenis",
-    "jenisny": "jenis",
-    "variannya": "varian",
-    "varianya": "varian",
-    "aromanya": "aroma",
-    "wanginya": "wangi",
-    "harganya": "harga",
-    "manfaatnya": "manfaat",
-    "komposisinya": "komposisi",
-    "bahannya": "bahan",
-    "kandungannya": "kandungan",
-    "pakainya": "pakai",
-    "pakenya": "pakai",
-    "pake": "pakai",
-    "gunain": "pakai",
-    "menggunakan": "pakai",
-    "pemakaian": "pakai",
-    "caranya": "cara",
-    "gimana": "bagaimana",
-    "gmna": "bagaimana",
-    "gmn": "bagaimana",
-    "belinya": "beli",
-    "beliin": "beli",
-    "pesennya": "pesan",
-    "pesanannya": "pesan",
-    "rekomendasiin": "rekomendasi",
-    "rekomendasikan": "rekomendasi",
-    "saranin": "rekomendasi",
-    "sarankan": "rekomendasi",
-    "pilihin": "pilih",
-    "aja": "saja",
-    "yg": "yang",
-}
-
-PHRASE_REPLACEMENTS = {
-    "bau ketiak": "bau badan",
-    "ketiak bau": "bau badan",
-    "ketek bau": "bau badan",
-    "ketekku bau": "bau badan",
-    "bau asem": "bau badan",
-    "bau badan berlebih": "bau badan",
-    "keringat berlebih": "keringat",
-    "banyak keringat": "keringat",
-    "anti keringat": "mengurangi keringat",
-    "tanpa wangi": "tanpa aroma non fragrance original",
-    "ga wangi": "tanpa aroma non fragrance original",
-    "gak wangi": "tanpa aroma non fragrance original",
-    "nggak wangi": "tanpa aroma non fragrance original",
-    "tidak wangi": "tanpa aroma non fragrance original",
-    "no fragrance": "tanpa aroma non fragrance original",
-    "non fragrance": "tanpa aroma non fragrance original",
-    "bebas aroma": "tanpa aroma non fragrance original",
-    "wangi": "aroma",
-    "harum": "aroma",
-    "parfum": "aroma",
-    "iritasi": "kulit sensitif",
-    "merah": "kulit sensitif",
-    "gatal": "kulit sensitif",
-    "kulit gampang merah": "kulit sensitif",
-    "kulit mudah iritasi": "kulit sensitif",
-    "harga terjangkau": "murah hemat terjangkau",
-    "hemat": "murah hemat terjangkau",
-    "murah": "murah hemat terjangkau",
-    "premium": "mahal premium",
-    "tahan lama": "perlindungan 24 jam tahan lama",
-    "tidak noda": "tidak meninggalkan noda",
-    "bekas noda": "tidak meninggalkan noda",
-    "noda baju": "tidak meninggalkan noda",
-}
-
-STOPWORDS = {
-    "aku", "saya", "gw", "gue", "gua", "lu", "lo", "kamu", "min", "admin",
-    "mau", "ingin", "pengen", "butuh", "tolong", "dong", "carikan", "cari",
-    "produk", "yang", "untuk", "dengan", "dan", "atau", "di", "ke", "dari",
-    "nih", "ya", "gitu", "saja", "sih", "banget", "lebih", "paling", "ada", "punya",
-}
+Catatan: seluruh logika NLP/rekomendasi lama (typo map, sinonim frasa,
+stopword custom, intent scoring) sudah digantikan oleh pipeline notebook
+di services/cbf_engine.py. File ini hanya menyimpan KONTEN teks + keyword
+untuk lapisan percakapan tipis di services/conversation.py.
+"""
 
 GREETING_WORDS = {
     "halo", "hai", "hello", "hi", "helo", "pagi", "siang", "sore", "malam", "assalamualaikum"
@@ -126,43 +26,6 @@ GOODBYE_WORDS = {
     "sampai jumpa",
     "makasih bye",
 }
-
-INTENT_WORDS = {
-    "cari", "carikan", "rekomendasi", "pilih", "cocok", "butuh",
-    "mau", "ingin", "pengen", "saran", "sarankan",
-    "bagus", "enak", "terbaik", "wangi", "laris", "seller"
-}
-
-PRODUCT_WORDS = {
-    "deodoran", "deodorant", "deo", "tawas", "spray", "roll", "crystal", "kristal",
-    "bau", "badan", "ketiak", "keringat", "murah", "hemat", "terjangkau", "sedang",
-    "mahal", "premium", "lavender", "swifty", "baby", "powder", "vanilla", "black",
-    "opium", "original", "tanpa", "aroma", "fragrance", "sensitif", "iritasi",
-    "gatal", "noda", "harian", "natural", "alami", "parfum", "bulu", "berbulu",
-    "bagus", "enak", "terbaik", "wangi", "laris", "seller"
-}
-
-RECOMMENDATION_PHRASES = [
-    "produk untuk",
-    "produk yang cocok",
-    "yang cocok",
-    "cocok untuk",
-    "buat kulit",
-    "untuk kulit",
-    "untuk bau badan",
-    "untuk keringat",
-    "yang murah",
-    "yang hemat",
-    "yang aroma",
-    "yang wangi",
-    "yang tanpa aroma",
-    "yang natural",
-    "yang alami",
-    "mau yang",
-    "ingin yang",
-    "butuh yang",
-    "cari yang",
-]
 
 PRODUCT_LIST_PATTERNS = [
     "produk apa",
@@ -293,6 +156,10 @@ BOT_ANSWERS = {
     "bot_usage": (
         "Tulis kebutuhanmu dengan kalimat biasa, misalnya cari deodoran murah, ingin aroma lavender, "
         "butuh produk tanpa aroma, atau rekomendasi untuk kulit sensitif."
+    ),
+    "about_brand": (
+        "Deocare 명반° adalah deodorant natural berbahan dasar tawas yang membantu mengurangi bau badan "
+        "dan membuat tubuh tetap segar saat beraktivitas."
     ),
     "thanks": (
         "Sama-sama. Kalau masih bingung pilih produk, tulis saja kebutuhanmu seperti aroma, budget, atau masalah yang ingin diatasi."

@@ -107,11 +107,8 @@ async function sendMessage(message) {
     appendBotMessage(data.message || "Aku sudah memproses pesanmu.", data.type);
 
     if (data.show_products && data.products && data.products.length > 0) {
-      const relevantProducts = data.products.filter(product => Number(product.score) >= 5);
-
-      if (relevantProducts.length > 0) {
-        appendProductCards(relevantProducts);
-      }
+      // Backend (mesin CBF top-3) kini otoritatif — tidak ada filter ulang di frontend
+      appendProductCards(data.products);
     }
   } catch (error) {
     removeElementById(typingId);
@@ -200,18 +197,24 @@ function appendProductCards(products) {
     const desc = escapeHTML(product.alasan || product.keterangan_produk || "Deodoran alami untuk kebutuhan sehari-hari");
     const harga = formatPrice(product.harga);
     const shopeeUrl = product.shopee_url || product.link_shopee || product.link_produk || SHOPEE_URL;
-    const detailUrl = `detail.html?id=${product.id}`;
+    // Produk dari dataset riset notebook (id null) tidak punya halaman detail
+    const hasDetail = product.id !== null && product.id !== undefined && product.id !== "";
+    const detailUrl = hasDetail ? `detail.html?id=${product.id}` : null;
     const scoreVal = Number(product.score || 0).toFixed(1);
     const scoreColor = scoreVal >= 80 ? "#2f6b4f" : "#709676";
 
+    const imgTag = `<img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(nama)}" onload="this.parentElement.classList.remove('skeleton-box')" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';this.parentElement.classList.remove('skeleton-box')" loading="lazy" decoding="async">`;
+
     return `
       <article class="catalog-product-card" style="scroll-snap-align: start; flex: 0 0 250px; width: 250px; max-width: 85vw; display: flex; flex-direction: column;">
-        <a href="${detailUrl}" class="catalog-img-link skeleton-box" aria-label="Lihat detail ${escapeHTML(nama)}">
-          <img src="${escapeHTML(imageUrl)}" class="catalog-product-img" alt="${escapeHTML(nama)}" onload="this.parentElement.classList.remove('skeleton-box')" onerror="this.onerror=null;this.src='${LOCAL_IMAGES.default}';this.parentElement.classList.remove('skeleton-box')" loading="lazy" decoding="async">
-        </a>
+        ${hasDetail
+          ? `<a href="${detailUrl}" class="catalog-img-link skeleton-box" aria-label="Lihat detail ${escapeHTML(nama)}">${imgTag}</a>`
+          : `<div class="catalog-img-link skeleton-box">${imgTag}</div>`}
 
         <div class="catalog-product-body" style="flex: 1; display: flex; flex-direction: column; padding: 12px;">
-          <h2 style="margin-bottom: 6px;"><a href="${detailUrl}" style="font-size: 18px; line-height: 1.2;">${shortNama}</a></h2>
+          <h2 style="margin-bottom: 6px;">${hasDetail
+            ? `<a href="${detailUrl}" style="font-size: 18px; line-height: 1.2;">${shortNama}</a>`
+            : `<span style="font-size: 18px; line-height: 1.2;">${shortNama}</span>`}</h2>
           <div class="deo-product-score" style="color: ${scoreColor}; font-size: 11px; margin-bottom: 8px; font-weight: bold; background: #eef7f0; padding: 4px 6px; border-radius: 4px; display: inline-block; align-self: flex-start;">Kecocokan TF-IDF: ${scoreVal}%</div>
           <p style="font-size: 13px; color: #394657; margin-bottom: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;" title="${desc}">${desc}</p>
           <div class="catalog-product-bottom" style="margin-top: auto;">
