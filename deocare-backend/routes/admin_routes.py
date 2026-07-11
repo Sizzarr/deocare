@@ -1,7 +1,8 @@
 import datetime
+import time
 import bcrypt
 import re
-from fastapi import APIRouter, HTTPException, Depends, UploadFile, File
+from fastapi import APIRouter, HTTPException, Depends, UploadFile, File, Request
 import jwt
 from core.config import supabase, JWT_SECRET, JWT_REFRESH_SECRET, JWT_ALGORITHM, logger
 from core.security import verify_token
@@ -10,8 +11,43 @@ from services import cbf_engine
 
 router = APIRouter()
 
+# ---------------------------------------------------------------------------
+# Rate limiting login (anti brute-force)
+# Sliding window in-memory: maks MAX_LOGIN_ATTEMPTS percobaan GAGAL per
+# LOGIN_WINDOW_SECONDS untuk kombinasi (IP, username). Di serverless, state
+# bersifat per-instance — tetap efektif menahan burst dari satu sumber.
+# ---------------------------------------------------------------------------
+MAX_LOGIN_ATTEMPTS = 5
+LOGIN_WINDOW_SECONDS = 300
+_login_attempts: dict = {}
+
+def _rate_limit_key(request: Request, username: str) -> str:
+    client_ip = request.client.host if request.client else "unknown"
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        client_ip = forwarded.split(",")[0].strip()
+    return f"{client_ip}|{username.lower()}"
+
+def is_login_blocked(key: str) -> bool:
+    now = time.time()
+    attempts = [t for t in _login_attempts.get(key, []) if now - t < LOGIN_WINDOW_SECONDS]
+    _login_attempts[key] = attempts
+    return len(attempts) >= MAX_LOGIN_ATTEMPTS
+
+def record_failed_login(key: str) -> None:
+    _login_attempts.setdefault(key, []).append(time.time())
+
+def clear_login_attempts(key: str) -> None:
+    _login_attempts.pop(key, None)
+
 @router.post("/login")
-def login(request: LoginRequest):
+def login(request: LoginRequest, http_request: Request):
+    rl_key = _rate_limit_key(http_request, request.username)
+    if is_login_blocked(rl_key):
+        raise HTTPException(
+            status_code=429,
+            detail="Terlalu banyak percobaan login gagal. Coba lagi dalam 5 menit.",
+        )
     try:
         response = supabase.table("admins").select("*").eq("username", request.username).execute()
         admins = response.data
@@ -20,12 +56,15 @@ def login(request: LoginRequest):
         raise HTTPException(status_code=500, detail="Kesalahan koneksi database")
 
     if not admins:
+        record_failed_login(rl_key)
         raise HTTPException(status_code=401, detail="Username atau password salah")
-    
+
     admin = admins[0]
     if not bcrypt.checkpw(request.password.encode('utf-8'), admin["password_hash"].encode('utf-8')):
+        record_failed_login(rl_key)
         raise HTTPException(status_code=401, detail="Username atau password salah")
-        
+
+    clear_login_attempts(rl_key)
     access_exp = datetime.datetime.now(datetime.timezone.utc) + datetime.timedelta(hours=1)
     access_payload = {
         "sub": str(admin["id"]),
@@ -67,6 +106,15 @@ def refresh_token_endpoint(request: RefreshRequest):
     except Exception:
         raise HTTPException(status_code=401, detail="Refresh token tidak valid atau kadaluarsa")
 
+def is_real_image(data: bytes) -> bool:
+    """Validasi magic bytes: content-type bisa dipalsukan, byte awal file tidak."""
+    return (
+        data.startswith(b"\xff\xd8\xff")                              # JPEG
+        or data.startswith(b"\x89PNG\r\n\x1a\n")                      # PNG
+        or data.startswith(b"GIF87a") or data.startswith(b"GIF89a")   # GIF
+        or (len(data) >= 12 and data[:4] == b"RIFF" and data[8:12] == b"WEBP")  # WebP
+    )
+
 @router.post("/upload")
 async def upload_image(file: UploadFile = File(...), admin: dict = Depends(verify_token)):
     if not file.content_type.startswith("image/"):
@@ -79,6 +127,9 @@ async def upload_image(file: UploadFile = File(...), admin: dict = Depends(verif
         file_bytes = await file.read()
         if len(file_bytes) > MAX_FILE_SIZE:
             raise HTTPException(status_code=413, detail="Ukuran gambar maksimal 5MB. Silakan kompres gambar Anda.")
+
+        if not is_real_image(file_bytes):
+            raise HTTPException(status_code=400, detail="File bukan gambar valid (didukung: JPEG, PNG, GIF, WebP).")
             
         timestamp = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
         safe_filename = re.sub(r'[^a-zA-Z0-9_.-]', '_', file.filename)
