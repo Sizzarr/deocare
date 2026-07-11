@@ -1,12 +1,12 @@
 # Deocare E-Commerce & Admin Panel
 
-Sistem katalog produk Deocare lengkap dengan Admin Panel, integrasi Supabase, dan Chatbot Rekomendasi (menggunakan NLP TF-IDF klasik di backend Python/FastAPI).
+Sistem katalog produk Deocare lengkap dengan Admin Panel, integrasi Supabase, dan Chatbot Rekomendasi **Content-Based Filtering (CBF)** — mesin rekomendasinya adalah port 1:1 dari notebook penelitian skripsi `Skripsi_CBF_Chatbot_Rekomendasi_Produk.ipynb` (TF-IDF ngram 1-2 + sublinear TF + Cosine Similarity, preprocessing Sastrawi, top-3 + alasan term).
 
 ## ✨ Fitur Unggulan
+- **Deo Asisten (CBF Engine)**: Chatbot rekomendasi memakai pipeline notebook skripsi — pembobotan field 2x (jenis, aroma, kondisi kulit), ekspansi sinonim, deteksi budget angka ("maks 30rb") dan kata harga ("murah"/"mahal"), menghasilkan top-3 produk + alasan kecocokan. Korpus = katalog live Supabase + dataset riset notebook (70 produk deodoran, `data/dataset_riset.json`); model di-cache dan dibangun ulang otomatis saat admin mengubah produk.
 - **Stale-While-Revalidate Caching**: Memanfaatkan `localStorage` untuk merender katalog dan detail produk secara instan tanpa loading di kunjungan berikutnya.
 - **Skeleton UI**: Tampilan kerangka animasi modern untuk transisi memuat data yang lebih elegan.
 - **Admin Panel Pagination**: Mendukung pemuatan riwayat aktivitas (*history log*) secara bertahap menggunakan metode halaman.
-- **Deo Asisten**: Chatbot pintar untuk memberikan rekomendasi produk yang cocok secara spesifik berdasarkan keluhan pelanggan.
 
 ## 📂 Struktur Proyek
 Proyek ini dibagi menjadi 2 bagian utama:
@@ -28,7 +28,8 @@ deocare-main/
 │   │   ├── config.py
 │   │   └── security.py
 │   ├── data/
-│   │   └── nlp_constants.py
+│   │   ├── nlp_constants.py      (konten template percakapan/FAQ)
+│   │   └── dataset_riset.json    (70 produk deodoran dari notebook skripsi)
 │   ├── routes/
 │   │   ├── admin_routes.py
 │   │   ├── product_routes.py
@@ -36,7 +37,8 @@ deocare-main/
 │   ├── schemas/
 │   │   └── models.py
 │   └── services/
-│       └── nlp_service.py
+│       ├── cbf_engine.py         (mesin CBF — port pipeline notebook)
+│       └── conversation.py       (lapisan template sapaan/FAQ/info produk)
 └── deocare-frontend/
     ├── admin.html
     ├── detail.html
@@ -185,4 +187,9 @@ Berikut adalah ringkasan daftar *endpoint* utama:
 - `DELETE /admin/products/{id}` - Menghapus data produk (*memerlukan token*).
 
 ### Deo Asisten (Chatbot)
-- `POST /chat` - Menerima teks pesan dari pengguna (Berformat JSON: `{"message": "..."}`). Sistem NLP (TF-IDF + Cosine Similarity) akan menganalisis kecocokan pesan dengan database produk, kemudian membalas dengan teks percakapan dan rekomendasi produk yang relevan (semua yang lolos skor kecocokan).
+- `POST /chat` - Menerima teks pesan pengguna (JSON: `{"message": "..."}`). Sapaan/FAQ/info produk dijawab template; pesan lain diproses mesin CBF (TF-IDF sublinear + Cosine Similarity, port notebook skripsi) yang membalas **top-3** produk paling cocok beserta skor (0-100%) dan alasan term yang match. Mendukung filter budget angka ("maks 30rb") dan kata harga ("murah"/"mahal").
+- `POST /recommend` - Endpoint rekomendasi langsung (JSON: `{"query": "..."}`), memakai mesin CBF yang sama; berguna untuk pengujian/evaluasi skripsi.
+
+### Catatan Keamanan Tambahan
+- Jalankan ulang `database_schema.sql` di SQL Editor Supabase agar RLS aktif pada tabel `admins` dan `product_history` (mencegah pembacaan lewat anon key).
+- Di produksi, set env var `FRONTEND_URL` pada project Vercel backend (daftar origin frontend, dipisah koma) agar CORS tidak terbuka untuk semua origin.
