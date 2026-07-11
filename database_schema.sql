@@ -44,8 +44,15 @@ CREATE TABLE IF NOT EXISTS public.product_history (
 -- Mengizinkan akses publik untuk BACA (SELECT) pada tabel products
 ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
 DROP POLICY IF EXISTS "Public can view products" ON public.products;
-CREATE POLICY "Public can view products" 
+CREATE POLICY "Public can view products"
 ON public.products FOR SELECT USING (true);
+
+-- KEAMANAN PENTING: aktifkan RLS pada tabel admins dan product_history
+-- TANPA policy publik apa pun. Tanpa ini, tabel bisa dibaca siapa saja lewat
+-- REST API bawaan Supabase memakai anon key (termasuk password_hash admin!).
+-- Backend tidak terpengaruh karena memakai service_role key (bypass RLS).
+ALTER TABLE public.admins ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.product_history ENABLE ROW LEVEL SECURITY;
 
 -- Catatan: Karena backend FastAPI Anda menggunakan `service_role` key,
 -- backend akan otomatis membypass RLS untuk aksi INSERT, UPDATE, dan DELETE.

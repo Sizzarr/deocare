@@ -26,10 +26,10 @@ def products():
 @router.get("/{product_id}")
 def product_detail(product_id: int):
     try:
-        response = supabase.table("products").select("*").eq("id", product_id).single().execute()
-        if not response.data:
-            raise HTTPException(status_code=404, detail="Produk tidak ditemukan")
-        return response.data
+        response = supabase.table("products").select("*").eq("id", product_id).execute()
     except Exception as e:
         logger.error(f"Gagal mengambil detail produk: {e}")
-        raise HTTPException(status_code=500, detail="Kesalahan koneksi database atau produk tidak ada")
+        raise HTTPException(status_code=500, detail="Kesalahan koneksi database")
+    if not response.data:
+        raise HTTPException(status_code=404, detail="Produk tidak ditemukan")
+    return response.data[0]
