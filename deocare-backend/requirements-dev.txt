@@ -1,0 +1,4 @@
+# Dependency pengembangan/testing (tidak dibutuhkan di produksi)
+# Instal: pip install -r requirements-dev.txt
+pytest
+httpx

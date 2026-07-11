@@ -30,3 +30,6 @@ pyright_errors.txt
 .DS_Store
 Thumbs.db
 
+
+# Pytest
+.pytest_cache/
