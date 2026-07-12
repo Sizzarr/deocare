@@ -1,3 +1,6 @@
+// Halaman kategori (Fase 6): deodoran (default) | skincare | parfum via ?kategori=
+const PAGE_KATEGORI = (new URLSearchParams(window.location.search).get("kategori") || "deodoran").toLowerCase();
+
 const productList = document.getElementById("productList");
 const loading = document.getElementById("loading");
 const productCount = document.getElementById("productCount");
@@ -90,9 +93,13 @@ let originalOrder = new Map();
 
 function getName(product) {
   const fullName = product.nama_produk || product.nama || product.name || "Produk Deocare";
+  // Produk Skincare/Parfum (dataset riset) tampil dengan nama aslinya
+  if (product.kategori === "Skincare" || product.kategori === "Parfum") {
+    return fullName;
+  }
   const jenis = (product.jenis_produk || "").toLowerCase();
   const aroma = (product.aroma || "");
-  
+
   if (jenis.includes("spray")) {
     if (aroma.toLowerCase().includes("original") || aroma.toLowerCase().includes("non")) return "Spray Original";
     return `Spray ${aroma}`;
@@ -133,7 +140,12 @@ function getProductId(product) {
 }
 
 function getBuyUrl(product) {
-  return product.shopee_url || product.link_shopee || product.link_produk || SHOPEE_URL;
+  const url = product.shopee_url || product.link_shopee || product.link_produk || "";
+  if (url) return url;
+  // Fallback link toko hanya untuk produk deodoran; produk dataset riset
+  // (Skincare/Parfum) tidak dijual, tombol Beli disembunyikan.
+  if (product.kategori === "Skincare" || product.kategori === "Parfum") return "";
+  return SHOPEE_URL;
 }
 
 function getProductImage(product) {
@@ -145,7 +157,7 @@ function getProductImage(product) {
   }
 
   const key = `${getName(product)} ${getJenis(product)} ${getAroma(product)}`.toLowerCase();
-  return productImageByKey(key);
+  return productImageByKey(key, product.kategori);
 }
 
 function formatPrice(value) {
@@ -261,6 +273,12 @@ function renderProducts(products) {
     const description = getDescription(product);
     const buyUrl = getBuyUrl(product);
 
+    const buyBtn = buyUrl
+      ? `<a href="${escapeHTML(buyUrl)}" target="_blank" rel="noopener" class="catalog-buy-btn" aria-label="Beli ${escapeHTML(productName)}">
+              <span class="cart-symbol" aria-hidden="true">🛒</span>Beli
+            </a>`
+      : `<span style="font-size:12px; color:#6e7782;">Produk riset</span>`;
+
     return `
       <article class="catalog-product-card">
         <a href="${detailUrl}" class="catalog-img-link skeleton-box" aria-label="Lihat detail ${escapeHTML(productName)}">
@@ -271,9 +289,7 @@ function renderProducts(products) {
           <h2><a href="${detailUrl}">${escapeHTML(productName)}</a></h2>
           <div class="catalog-product-bottom">
             <strong>${formatPrice(getPrice(product))}</strong>
-            <a href="${escapeHTML(buyUrl)}" target="_blank" rel="noopener" class="catalog-buy-btn" aria-label="Beli ${escapeHTML(productName)}">
-              <span class="cart-symbol" aria-hidden="true">🛒</span>Beli
-            </a>
+            ${buyBtn}
           </div>
         </div>
       </article>
@@ -292,6 +308,13 @@ function applyFilters() {
   const maxPrice = Number(priceMax.value || 0);
 
   let filteredProducts = allProducts.filter(product => {
+    // Filter halaman kategori (Fase 6)
+    const k = product.kategori || "";
+    const matchPage = PAGE_KATEGORI === "skincare" ? k === "Skincare"
+      : PAGE_KATEGORI === "parfum" ? k === "Parfum"
+      : (k !== "Skincare" && k !== "Parfum");
+    if (!matchPage) return false;
+
     const text = `${getName(product)} ${getJenis(product)} ${getAroma(product)} ${getDescription(product)} ${getSkin(product)} ${product.batasan_harga || ""}`.toLowerCase();
     const price = getPrice(product);
 
@@ -442,5 +465,27 @@ if (customSortSelect) {
     }
   });
 }
+
+// ---- Inisialisasi halaman kategori (Fase 6) ----
+(function initKategoriPage() {
+  const judul = { deodoran: "Katalog Deodoran", skincare: "Katalog Skincare", parfum: "Katalog Parfum" };
+  const titleEl = document.getElementById("catalogTitle");
+  if (titleEl) titleEl.textContent = judul[PAGE_KATEGORI] || "Katalog";
+  document.title = (judul[PAGE_KATEGORI] || "Katalog") + " - Deocare 명반°";
+
+  document.querySelectorAll(".kategori-tab").forEach(tab => {
+    const aktif = tab.dataset.page === PAGE_KATEGORI;
+    tab.classList.toggle("active", aktif);
+    if (aktif) { tab.style.background = "#2f6b4f"; tab.style.color = "#ffffff"; }
+  });
+
+  // Filter khusus deodoran tidak relevan untuk skincare/parfum
+  if (PAGE_KATEGORI !== "deodoran") {
+    ["filterKategoriDeodoran", "filterAroma", "filterKulit"].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.style.display = "none";
+    });
+  }
+})();
 
 fetchProducts();

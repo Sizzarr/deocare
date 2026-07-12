@@ -13,7 +13,7 @@ from typing import Any, Dict
 from fastapi import APIRouter
 
 from schemas.models import ChatRequest, RecommendRequest
-from services.cbf_engine import deteksi_harga, deteksi_kata_harga, get_engine
+from services.cbf_engine import deteksi_harga, deteksi_kata_harga, deteksi_kategori, get_engine
 from services.conversation import handle_smalltalk
 
 router = APIRouter()
@@ -52,16 +52,19 @@ def _rekomendasi(query: str, top_n: int = TOP_N):
     engine = get_engine()
     harga_maks = deteksi_harga(query)
     kata_harga = deteksi_kata_harga(query) if harga_maks is None else None
-    hasil = engine.recommend(query, top_n=top_n, harga_maks=harga_maks, kata_harga=kata_harga)
-    return hasil, harga_maks
+    kategori = deteksi_kategori(query)
+    hasil = engine.recommend(query, top_n=top_n, harga_maks=harga_maks,
+                             kata_harga=kata_harga, kategori=kategori)
+    return hasil, harga_maks, kategori
 
 
 @router.post("/recommend")
 def recommend(request: RecommendRequest):
-    hasil, _ = _rekomendasi(request.query)
+    hasil, _, kategori = _rekomendasi(request.query)
     engine = get_engine()
     return {
         "query": request.query,
+        "kategori_terdeteksi": kategori,
         "total_produk_dibandingkan": len(engine.products),
         "total_hasil": len(hasil),
         "top_n": TOP_N,
@@ -78,7 +81,7 @@ def chat(request: ChatRequest):
     if smalltalk is not None:
         return smalltalk
 
-    hasil, harga_maks = _rekomendasi(message)
+    hasil, harga_maks, kategori = _rekomendasi(message)
 
     if not hasil:
         return {
@@ -92,14 +95,15 @@ def chat(request: ChatRequest):
         }
 
     produk = [_format_product(h) for h in hasil]
-    ket_budget = ""
+    ket = f" {kategori.lower()}" if kategori else ""
     if harga_maks:
-        ket_budget = f" dengan budget maksimal Rp{harga_maks:,.0f}".replace(",", ".")
+        ket += f" dengan budget maksimal Rp{harga_maks:,.0f}".replace(",", ".")
 
     return {
         "type": "recommendation",
         "intent": "recommendation",
-        "message": f"Ini {len(produk)} produk{ket_budget} yang paling cocok untuk kebutuhanmu.",
+        "kategori_terdeteksi": kategori,
+        "message": f"Ini {len(produk)} produk{ket} yang paling cocok untuk kebutuhanmu.",
         "show_products": True,
         "products": produk,
     }

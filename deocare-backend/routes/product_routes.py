@@ -1,5 +1,5 @@
 from fastapi import APIRouter, HTTPException
-from typing import List, Dict, Any
+from typing import List, Dict, Any, Optional
 from core.config import supabase, logger
 
 router = APIRouter()
@@ -16,8 +16,13 @@ def get_products() -> List[Dict[str, Any]]:
         raise HTTPException(status_code=500, detail="Kesalahan koneksi database")
 
 @router.get("/")
-def products():
+def products(kategori: Optional[str] = None):
     data = get_products()
+    if kategori:
+        if kategori.lower() in ("skincare", "parfum"):
+            data = [p for p in data if str(p.get("kategori") or "") == kategori.capitalize()]
+        else:  # "deodoran" = semua selain Skincare/Parfum (nilai kategori lama bervariasi)
+            data = [p for p in data if str(p.get("kategori") or "") not in ("Skincare", "Parfum")]
     return {
         "total": len(data),
         "data": data,

@@ -16,6 +16,8 @@ function escapeHTML(value) {
 }
 
 const LOCAL_IMAGES = {
+  skincare: "assets/img/product-skincare.svg",
+  parfum: "assets/img/product-parfum.svg",
   lavender: "assets/img/product-lavender.png",
   blackOpium: "assets/img/product-black-opium.png",
   swifty: "assets/img/product-swifty.png",
@@ -30,9 +32,12 @@ const LOCAL_IMAGES = {
 };
 
 // Pilih gambar lokal berdasarkan kata kunci gabungan (nama+jenis+aroma, lowercase).
+// Produk kategori Skincare/Parfum (dataset riset) memakai placeholder statis.
 // Catatan: cek "batu/tawas" SEBELUM "roll/crystal" karena ada produk bernama
 // "Batu Tawas Natural Crystal" yang harus memakai gambar batu tawas.
-function productImageByKey(key) {
+function productImageByKey(key, kategori) {
+  if (kategori === "Skincare") return LOCAL_IMAGES.skincare;
+  if (kategori === "Parfum") return LOCAL_IMAGES.parfum;
   if (key.includes("black") || key.includes("opium")) return LOCAL_IMAGES.blackOpium;
   if (key.includes("lavender")) return LOCAL_IMAGES.lavender;
   if (key.includes("swifty")) return LOCAL_IMAGES.swifty;

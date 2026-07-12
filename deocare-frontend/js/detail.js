@@ -15,7 +15,7 @@ function getProductImage(product) {
   }
 
   const key = `${getShortName(product)} ${product.jenis_produk || ""} ${product.aroma || ""}`.toLowerCase();
-  return productImageByKey(key);
+  return productImageByKey(key, product.kategori);
 }
 
 function formatPrice(value) {
@@ -167,7 +167,9 @@ function renderProductDetail(product) {
 
         <div class="d-flex gap-3 flex-wrap">
           <a href="katalog.html" class="btn btn-outline" style="min-width: 180px;">Kembali</a>
-          <a href="${product.shopee_url || '#'}" target="_blank" class="btn btn-primary" style="flex: 1;">Beli di Shopee</a>
+          ${product.shopee_url
+            ? `<a href="${escapeHTML(product.shopee_url)}" target="_blank" rel="noopener" class="btn btn-primary" style="flex: 1;">Beli di Shopee</a>`
+            : `<span class="btn btn-outline" style="flex: 1; cursor: default; opacity: .7;">Produk dataset riset — tidak dijual</span>`}
         </div>
       </div>
     </div>

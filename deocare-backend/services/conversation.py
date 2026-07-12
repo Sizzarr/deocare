@@ -23,6 +23,9 @@ from data.nlp_constants import (
 PRODUCT_HINTS = {
     "deodoran", "deodorant", "deo", "tawas", "spray", "roll", "crystal",
     "kristal", "stick", "rekomendasi", "carikan", "saranin", "sarankan",
+    # kategori skincare & parfum (Fase 6)
+    "parfum", "perfume", "skincare", "serum", "sunscreen", "pelembap",
+    "moisturizer", "toner", "masker", "facewash",
 }
 
 # Frasa FAQ yang tidak ambigu: tetap dijawab template walau menyebut produk

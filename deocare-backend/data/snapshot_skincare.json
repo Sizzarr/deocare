@@ -1,0 +1,224 @@
+[
+ {
+  "product_name": "The Ordinary Natural Moisturising Factors + HA 30ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['capric triglyceride', 'cetyl alcohol', 'propanediol', 'stearyl alcohol', 'glycerin', 'sodium hyaluronate', 'arginine', 'aspartic acid', 'glycine', 'alanine', 'serine', 'valine', 'sodium pca', 'urea', 'allantoin', 'linoleic acid', 'oleic acid', 'phytosteryl canola glycerides', 'palmitic acid', 'stearic acid', 'lecithin', 'triolein', 'tocopherol', 'carbomer', 'isoceteth-20', 'polysorbate 60', 'sodium chloride', 'citric acid', 'trisodium ethylenediamine disuccinate', 'pentylene glycol', 'triethanolamine', 'sodium hydroxide', 'phenoxyethanol', 'chlorphenesin']",
+  "price": "£5.20"
+ },
+ {
+  "product_name": "The Ordinary Hyaluronic Acid 2% + B5 30ml",
+  "product_type": "Serum",
+  "clean_ingreds": "['sodium hyaluronate', 'sodium hyaluronate crosspolymer', 'panthenol', 'ahnfeltia concinna extract', 'glycerin', 'pentylene glycol', 'propanediol', 'polyacrylate crosspolymer-6', 'ppg-26-buteth-26', 'peg-40 hydrogenated castor oil', 'trisodium ethylenediamine disuccinate', 'citric acid', 'ethoxydiglycol', 'phenoxyethanol', 'chlorphenesin']",
+  "price": "£6.20"
+ },
+ {
+  "product_name": "The Ordinary Niacinamide 10% + Zinc 1% 30ml",
+  "product_type": "Serum",
+  "clean_ingreds": "['niacinamide', 'pentylene glycol', 'zinc pca', 'dimethyl isosorbide', 'tamarindus indica seed gum', 'xanthan gum', 'isoceteth-20', 'ethoxydiglycol', 'phenoxyethanol', 'chlorphenesin']",
+  "price": "£5.00"
+ },
+ {
+  "product_name": "The Ordinary Salicylic Acid 2% Solution 30ml",
+  "product_type": "Treatment",
+  "clean_ingreds": "['salicylic acid', 'witch hazel', 'cocamidopropyl dimethylamine', 'hydroxyethylcellulose', 'polysorbate 20', 'citric acid', 'sodium hydroxide', 'phenoxyethanol', 'chlorphenesin']",
+  "price": "£4.20"
+ },
+ {
+  "product_name": "The Ordinary Glycolic Acid 7% Toning Solution 240ml",
+  "product_type": "Toner",
+  "clean_ingreds": "['glycolic acid', 'rosa damascena flower water', 'centaurea cyanus flower water', 'aloe barbadensis leaf water', 'propanediol', 'glycerin', 'triethanolamine', 'panax ginseng root extract', 'tasmannia lanceolata fruit extract', 'aminomethyl propanol', 'salicylic acid', 'polysorbate 20', 'hydroxyethylcellulose', 'xanthan gum', 'trisodium ethylenediamine disuccinate', 'citric acid', 'pentylene glycol', 'phenoxyethanol', 'chlorphenesin']",
+  "price": "£6.80"
+ },
+ {
+  "product_name": "The Ordinary Retinol 0.5% in Squalane 30ml",
+  "product_type": "Treatment",
+  "clean_ingreds": "['squalane', 'caprylic triglyceride', 'retinol', 'solanum lycopersicum fruit extract', 'simmondsia chinensis seed oil', 'bht']",
+  "price": "£5.10"
+ },
+ {
+  "product_name": "The Ordinary Vitamin C Suspension 23% + HA Spheres 2% 30ml",
+  "product_type": "Serum",
+  "clean_ingreds": "['ascorbic acid', 'squalane', 'isodecyl neopentanoate', 'isononyl isononanoate', 'coconut alkanes', 'ethylene brassylate', 'glucomannan', 'coco-caprylate caprate', 'sodium hyaluronate', 'glycerin', 'isoceteth-20', 'ethoxydiglycol', 'trisodium ethylenediamine disuccinate']",
+  "price": "£4.90"
+ },
+ {
+  "product_name": "CeraVe Hydrating Cleanser 236ml",
+  "product_type": "Cleanser",
+  "clean_ingreds": "['cetearyl alcohol', 'glycerin', 'peg-40 castor oil', 'behentrimonium methosulfate', 'ceramide np', 'ceramide ap', 'ceramide eop', 'carbomer', 'methylparaben', 'sodium lauroyl lactylate', 'sodium hyaluronate', 'cholesterol', 'phenoxyethanol', 'disodium edta', 'dipotassium phosphate', 'potassium phosphate', 'propylparaben', 'phytosphingosine', 'xanthan gum', 'polysorbate 20', 'ethylhexylglycerin']",
+  "price": "£9.50"
+ },
+ {
+  "product_name": "CeraVe Foaming Cleanser 236ml",
+  "product_type": "Cleanser",
+  "clean_ingreds": "['cocamidopropyl hydroxysultaine', 'glycerin', 'sodium lauroyl sarcosinate', 'peg-150 pentaerythrityl tetrastearate', 'niacinamide', 'peg-6 caprylic glyceride', 'sodium methyl cocoyl taurate', 'sodium chloride', 'ceramide np', 'ceramide ap', 'ceramide eop', 'sodium hyaluronate', 'cholesterol', 'phenoxyethanol', 'methylparaben', 'sodium citrate', 'citric acid', 'phytosphingosine', 'carbomer', 'edetate disodium', 'xanthan gum']",
+  "price": "£9.50"
+ },
+ {
+  "product_name": "CeraVe Moisturising Lotion 236ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['glycerin', 'caprylic triglyceride', 'cetearyl alcohol', 'ceteareth-20', 'cetyl alcohol', 'ceramide np', 'ceramide ap', 'ceramide eop', 'carbomer', 'dimethicone', 'behentrimonium methosulfate', 'sodium lauroyl lactylate', 'sodium hyaluronate', 'cholesterol', 'phenoxyethanol', 'disodium edta', 'dipotassium phosphate', 'potassium phosphate', 'phytosphingosine', 'xanthan gum', 'polysorbate 20', 'ethylhexylglycerin']",
+  "price": "£8.00"
+ },
+ {
+  "product_name": "La Roche-Posay Effaclar Purifying Cleansing Gel 200ml",
+  "product_type": "Cleanser",
+  "clean_ingreds": "['aqua', 'sodium laureth sulfate', 'peg-8', 'coco-betaine', 'hexylene glycol', 'sodium chloride', 'zinc pca', 'capryloyl glycine', 'sodium hydroxide', 'citric acid', 'menthol', 'phenoxyethanol', 'parfum']",
+  "price": "£12.50"
+ },
+ {
+  "product_name": "La Roche-Posay Toleriane Sensitive Moisturiser 40ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'glycerin', 'squalane', 'butyrospermum parkii butter', 'dimethicone', 'cetearyl alcohol', 'niacinamide', 'ceramide np', 'sodium hyaluronate', 'panthenol', 'vitreoscilla ferment', 'pentylene glycol', 'ammonium polyacryldimethyltauramide', 'caprylyl glycol', 'citric acid', 'sodium citrate']",
+  "price": "£17.00"
+ },
+ {
+  "product_name": "La Roche-Posay Anthelios Ultra-Light Fluid SPF50+ 50ml",
+  "product_type": "Sunscreen",
+  "clean_ingreds": "['aqua', 'alcohol denat', 'diisopropyl sebacate', 'silica', 'ethylhexyl salicylate', 'bis-ethylhexyloxyphenol methoxyphenyl triazine', 'ethylhexyl triazone', 'butyl methoxydibenzoylmethane', 'isopropyl lauroyl sarcosinate', 'perlite', 'glycerin', 'drometrizole trisiloxane', 'terephthalylidene dicamphor sulfonic acid', 'tocopherol', 'triethanolamine', 'caprylyl glycol']",
+  "price": "£18.00"
+ },
+ {
+  "product_name": "Aveeno Calm + Restore Oat Gel Moisturiser 50ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'glycerin', 'dimethicone', 'avena sativa kernel extract', 'colloidal oatmeal', 'panthenol', 'butylene glycol', 'dimethicone crosspolymer', 'ammonium acryloyldimethyltaurate vp copolymer', 'sodium hydroxide', 'phenoxyethanol', 'ethylhexylglycerin', 'benzyl alcohol']",
+  "price": "£14.40"
+ },
+ {
+  "product_name": "Pixi Glow Tonic 250ml",
+  "product_type": "Toner",
+  "clean_ingreds": "['aqua', 'glycolic acid', 'aloe barbadensis leaf juice', 'sodium hydroxide', 'butylene glycol', 'hexylene glycol', 'panax ginseng root extract', 'aesculus hippocastanum seed extract', 'glycerin', 'peg-40 hydrogenated castor oil', 'fructose', 'urea', 'polyquaternium-10', 'biotin', 'phenoxyethanol', 'ethylhexylglycerin', 'parfum']",
+  "price": "£18.00"
+ },
+ {
+  "product_name": "Paula's Choice Skin Perfecting 2% BHA Liquid Exfoliant 118ml",
+  "product_type": "Exfoliator",
+  "clean_ingreds": "['aqua', 'methylpropanediol', 'butylene glycol', 'salicylic acid', 'camellia oleifera leaf extract', 'sodium hydroxide', 'tetrasodium edta']",
+  "price": "£28.00"
+ },
+ {
+  "product_name": "The Inkey List Hyaluronic Acid Serum 30ml",
+  "product_type": "Serum",
+  "clean_ingreds": "['aqua', 'glycerin', 'propanediol', 'sodium hyaluronate', 'pentylene glycol', 'hydroxyethylcellulose', 'phenoxyethanol', 'sodium hydroxide', 'citric acid', 'ethylhexylglycerin', 'matricaria flower extract']",
+  "price": "£5.99"
+ },
+ {
+  "product_name": "The Inkey List Retinol Anti-Ageing Serum 30ml",
+  "product_type": "Serum",
+  "clean_ingreds": "['aqua', 'glycerin', 'dimethicone', 'squalane', 'retinol', 'sodium acrylates copolymer', 'lecithin', 'phenoxyethanol', 'tocopherol', 'sodium hyaluronate', 'caprylyl glycol']",
+  "price": "£9.99"
+ },
+ {
+  "product_name": "The Inkey List Caffeine Eye Cream 15ml",
+  "product_type": "Eye Care",
+  "clean_ingreds": "['aqua', 'glycerin', 'caprylic triglyceride', 'caffeine', 'squalane', 'cetearyl alcohol', 'butyrospermum parkii butter', 'albizia julibrissin bark extract', 'sodium hyaluronate', 'tocopherol', 'phenoxyethanol', 'chlorphenesin']",
+  "price": "£8.99"
+ },
+ {
+  "product_name": "CeraVe Eye Repair Cream 14ml",
+  "product_type": "Eye Care",
+  "clean_ingreds": "['aqua', 'glycerin', 'dimethicone', 'niacinamide', 'caprylic triglyceride', 'cetyl alcohol', 'ceramide np', 'ceramide ap', 'ceramide eop', 'hyaluronic acid', 'cholesterol', 'phytosphingosine', 'carbomer', 'phenoxyethanol', 'ethylhexylglycerin']",
+  "price": "£11.00"
+ },
+ {
+  "product_name": "Origins Clear Improvement Active Charcoal Mask 75ml",
+  "product_type": "Mask",
+  "clean_ingreds": "['aqua', 'kaolin', 'bentonite', 'butylene glycol', 'glycerin', 'charcoal powder', 'silica', 'lecithin', 'sodium dehydroacetate', 'xanthan gum', 'phenoxyethanol']",
+  "price": "£25.00"
+ },
+ {
+  "product_name": "The Body Shop Tea Tree Skin Clearing Facial Wash 250ml",
+  "product_type": "Cleanser",
+  "clean_ingreds": "['aqua', 'sodium laureth sulfate', 'cocamidopropyl betaine', 'melaleuca alternifolia leaf oil', 'glycerin', 'polysorbate 20', 'sodium chloride', 'limonene', 'citric acid', 'sodium benzoate', 'tocopherol', 'salicylic acid', 'menthol']",
+  "price": "£10.50"
+ },
+ {
+  "product_name": "Kiehl's Ultra Facial Cream 50ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'glycerin', 'cyclohexasiloxane', 'squalane', 'bis-peg-18 methyl ether dimethyl silane', 'sucrose stearate', 'stearyl alcohol', 'urea', 'myristyl myristate', 'pentaerythrityl tetraethylhexanoate', 'prunus armeniaca kernel oil', 'persea gratissima oil', 'oryza sativa bran oil', 'hydroxyethyl urea', 'phenoxyethanol', 'chlorphenesin']",
+  "price": "£28.00"
+ },
+ {
+  "product_name": "Weleda Skin Food 75ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'helianthus annuus seed oil', 'lanolin', 'prunus amygdalus dulcis oil', 'beeswax', 'alcohol', 'polyglyceryl-3 polyricinoleate', 'glycerin', 'limonene', 'viola tricolor extract', 'chamomilla recutita flower extract', 'calendula officinalis flower extract', 'parfum', 'linalool']",
+  "price": "£13.95"
+ },
+ {
+  "product_name": "Garnier Micellar Cleansing Water 400ml",
+  "product_type": "Cleanser",
+  "clean_ingreds": "['aqua', 'hexylene glycol', 'glycerin', 'disodium cocoamphodiacetate', 'disodium edta', 'poloxamer 184', 'polyaminopropyl biguanide']",
+  "price": "£4.99"
+ },
+ {
+  "product_name": "Simple Kind to Skin Hydrating Light Moisturiser 125ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'glycerin', 'isopropyl palmitate', 'cetyl alcohol', 'panthenol', 'stearic acid', 'glyceryl stearate', 'borago officinalis seed oil', 'tocopheryl acetate', 'bisabolol', 'allantoin', 'carbomer', 'sodium hydroxide', 'phenoxyethanol', 'iodopropynyl butylcarbamate']",
+  "price": "£3.99"
+ },
+ {
+  "product_name": "First Aid Beauty Ultra Repair Cream 170g",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'stearic acid', 'glycerin', 'cetearyl alcohol', 'caprylic triglyceride', 'butyrospermum parkii butter', 'squalane', 'colloidal oatmeal', 'ceramide np', 'chrysanthemum parthenium extract', 'camellia sinensis leaf extract', 'glycyrrhiza glabra root extract', 'allantoin', 'dimethicone', 'phenoxyethanol']",
+  "price": "£24.00"
+ },
+ {
+  "product_name": "Drunk Elephant C-Firma Fresh Day Serum 30ml",
+  "product_type": "Serum",
+  "clean_ingreds": "['aqua', 'ascorbic acid', 'glycerin', 'propanediol', 'laureth-23', 'tocopherol', 'ferulic acid', 'sodium hyaluronate', 'pumpkin ferment extract', 'pomegranate extract', 'chondrus crispus extract', 'phenoxyethanol', 'triethanolamine']",
+  "price": "£67.00"
+ },
+ {
+  "product_name": "Glow Recipe Watermelon Glow Sleeping Mask 80ml",
+  "product_type": "Mask",
+  "clean_ingreds": "['aqua', 'citrullus lanatus fruit extract', 'glycerin', 'butylene glycol', 'hyaluronic acid', 'glycolic acid', 'peg-75', 'trehalose', 'betaine', 'allantoin', 'panthenol', 'xanthan gum', 'phenoxyethanol']",
+  "price": "£34.00"
+ },
+ {
+  "product_name": "COSRX Advanced Snail 96 Mucin Power Essence 100ml",
+  "product_type": "Serum",
+  "clean_ingreds": "['snail secretion filtrate', 'betaine', 'butylene glycol', 'panthenol', 'arginine', 'allantoin', 'sodium hyaluronate', 'sodium polyacrylate', 'phenoxyethanol']",
+  "price": "£21.00"
+ },
+ {
+  "product_name": "COSRX Low pH Good Morning Gel Cleanser 150ml",
+  "product_type": "Cleanser",
+  "clean_ingreds": "['aqua', 'cocamidopropyl betaine', 'sodium lauroyl methyl isethionate', 'polysorbate 20', 'styrax japonicus branch extract', 'butylene glycol', 'saccharomyces ferment', 'melaleuca alternifolia leaf oil', 'allantoin', 'caprylyl glycol', 'betaine salicylate', 'citric acid', 'ethylhexylglycerin']",
+  "price": "£12.00"
+ },
+ {
+  "product_name": "Neutrogena Hydro Boost Water Gel Moisturiser 50ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'dimethicone', 'glycerin', 'dimethicone crosspolymer', 'sodium hyaluronate', 'cetearyl olivate', 'sorbitan olivate', 'polyacrylamide', 'c13-14 isoparaffin', 'laureth-7', 'phenoxyethanol', 'ethylhexylglycerin', 'parfum']",
+  "price": "£12.99"
+ },
+ {
+  "product_name": "L'Oreal Paris Revitalift Filler Hyaluronic Acid Serum 30ml",
+  "product_type": "Serum",
+  "clean_ingreds": "['aqua', 'sodium hyaluronate', 'hydrolyzed hyaluronic acid', 'glycerin', 'propylene glycol', 'peg-20 methyl glucose sesquistearate', 'adenosine', 'carbomer', 'sodium hydroxide', 'phenoxyethanol', 'parfum']",
+  "price": "£19.99"
+ },
+ {
+  "product_name": "Bioderma Sensibio H2O Micellar Water 500ml",
+  "product_type": "Cleanser",
+  "clean_ingreds": "['aqua', 'peg-6 caprylic glycerides', 'fructooligosaccharides', 'mannitol', 'xylitol', 'rhamnose', 'cucumis sativus fruit extract', 'propylene glycol', 'cetrimonium bromide', 'disodium edta']",
+  "price": "£12.00"
+ },
+ {
+  "product_name": "Elemis Pro-Collagen Marine Cream 50ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'caprylic triglyceride', 'glyceryl stearate', 'peg-100 stearate', 'butylene glycol', 'padina pavonica thallus extract', 'chlorella vulgaris extract', 'porphyridium cruentum extract', 'glycerin', 'dimethicone', 'tocopheryl acetate', 'carbomer', 'parfum', 'phenoxyethanol']",
+  "price": "£89.00"
+ },
+ {
+  "product_name": "Nip+Fab Glycolic Fix Night Pads Extreme 60pads",
+  "product_type": "Exfoliator",
+  "clean_ingreds": "['aqua', 'glycolic acid', 'hamamelis virginiana water', 'sodium hydroxide', 'glycerin', 'butylene glycol', 'aloe barbadensis leaf juice', 'lactic acid', 'salicylic acid', 'hyaluronic acid', 'panthenol', 'phenoxyethanol']",
+  "price": "£19.95"
+ },
+ {
+  "product_name": "Clinique Dramatically Different Moisturizing Lotion+ 125ml",
+  "product_type": "Moisturiser",
+  "clean_ingreds": "['aqua', 'dimethicone', 'glycerin', 'petrolatum', 'stearic acid', 'glyceryl polymethacrylate', 'sunflower seedcake', 'urea', 'sodium hyaluronate', 'barley extract', 'cucumber fruit extract', 'butylene glycol', 'pentylene glycol', 'trisodium edta', 'phenoxyethanol']",
+  "price": "£32.00"
+ }
+]

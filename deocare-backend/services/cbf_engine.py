@@ -110,6 +110,39 @@ def deteksi_harga(teks: str) -> Optional[int]:
     return n if n >= 1000 else n * 1000
 
 
+"""Deteksi kategori produk (port sel 33 notebook).
+
+Adaptasi produksi: kata "spray" ditambahkan ke daftar Deodoran karena
+deodoran spray adalah produk inti katalog (di notebook kata ini tidak
+diperlukan sebab spray hanya ada pada kategori deodoran).
+"""
+KATEGORI_KATA = {
+    "Deodoran": ["deodoran", "deodorant", "deo", "tawas", "ketiak", "bau badan",
+                 "keringat", "roll on", "roll-on", "bau ketek", "spray"],
+    "Skincare": ["skincare", "serum", "pembersih", "facewash", "face wash", "cuci muka",
+                 "pelembap", "moisturizer", "toner", "masker", "sunscreen", "krim",
+                 "jerawat", "wajah", "muka", "eksfoliasi", "mata panda"],
+    "Parfum": ["parfum", "perfume", "wangi", "aroma", "fragrance", "edp", "edt", "minyak wangi"],
+}
+
+
+def deteksi_kategori(teks: str) -> Optional[str]:
+    t = teks.lower()
+    skor = {k: sum(kata in t for kata in v) for k, v in KATEGORI_KATA.items()}
+    terbaik = max(skor, key=skor.get)
+    return terbaik if skor[terbaik] > 0 else None
+
+
+def cocok_kategori(product: Dict[str, Any], kategori: Optional[str]) -> bool:
+    """Skincare/Parfum dicocokkan eksak; selain itu dianggap Deodoran."""
+    if kategori is None:
+        return True
+    k = str(product.get("kategori") or "")
+    if kategori in ("Skincare", "Parfum"):
+        return k == kategori
+    return k not in ("Skincare", "Parfum")
+
+
 def deteksi_kata_harga(teks: str) -> Optional[str]:
     """Adaptasi produksi: kata harga kualitatif -> filter median harga korpus."""
     t = teks.lower()
@@ -200,7 +233,8 @@ class CBFEngine:
 
     def recommend(self, query: str, top_n: int = 3,
                   harga_maks: Optional[int] = None,
-                  kata_harga: Optional[str] = None) -> List[Dict[str, Any]]:
+                  kata_harga: Optional[str] = None,
+                  kategori: Optional[str] = None) -> List[Dict[str, Any]]:
         """Top-N produk paling mirip dengan query + alasan term yang cocok."""
         q_bersih = bersihkan_teks(ekspansi_query(query))
         if not q_bersih:
@@ -216,6 +250,8 @@ class CBFEngine:
             if skor[i] <= 0:
                 break
             p = self.products[i]
+            if not cocok_kategori(p, kategori):
+                continue
             harga = float(p.get("harga") or 0)
             if harga_maks is not None and harga > harga_maks:
                 continue

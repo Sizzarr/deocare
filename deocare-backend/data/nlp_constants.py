@@ -114,7 +114,8 @@ FAQ_KEYWORDS = {
     "komposisi": "komposisi",
     "bahan": "komposisi",
     "kandungan": "komposisi",
-    "parfum": "aroma",
+    # "parfum" dihapus dari FAQ sejak katalog Parfum tersedia (Fase 6) —
+    # pertanyaan parfum kini dijawab mesin rekomendasi, bukan template.
 }
 
 FAQ_ANSWERS = {

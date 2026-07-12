@@ -1,0 +1,502 @@
+[
+ {
+  "brand": "Akiko",
+  "followers": 30100,
+  "year": 2019,
+  "variant": "Pereira",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 159000,
+  "notes": "Bergamot, Rose, Musk, Amber"
+ },
+ {
+  "brand": "Aksen",
+  "followers": 1711,
+  "year": 2023,
+  "variant": "New Romance",
+  "concentration": "XDP",
+  "size": 100,
+  "price": 289000,
+  "notes": "Peach, Jasmine, Vanilla, Musk"
+ },
+ {
+  "brand": "Alchemist",
+  "followers": 17800,
+  "year": 2022,
+  "variant": "Powder Room",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 199000,
+  "notes": "Iris, Powdery Notes, White Musk, Sandalwood"
+ },
+ {
+  "brand": "Alien Objects",
+  "followers": 15700,
+  "year": 2019,
+  "variant": "XOXO",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 750000,
+  "notes": "Saffron, Oud, Amberwood, Cedar"
+ },
+ {
+  "brand": "ALT Perfumery",
+  "followers": 6528,
+  "year": 2021,
+  "variant": "Moroccan Sunset",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 229000,
+  "notes": "Orange Blossom, Amber, Spices, Woody Notes"
+ },
+ {
+  "brand": "Ara Scent",
+  "followers": 119,
+  "year": 2023,
+  "variant": "Sogno",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 139000,
+  "notes": "Pear, Freesia, Vanilla, White Musk"
+ },
+ {
+  "brand": "Aromes",
+  "followers": 15700,
+  "year": 2022,
+  "variant": "Crazy Sexy",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 299000,
+  "notes": "Blackcurrant, Rose, Praline, Patchouli"
+ },
+ {
+  "brand": "Arra",
+  "followers": 920,
+  "year": 2021,
+  "variant": "Havana",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 99000,
+  "notes": "Tobacco, Rum, Vanilla, Tonka Bean"
+ },
+ {
+  "brand": "Art Derora",
+  "followers": 5063,
+  "year": 2023,
+  "variant": "Swings",
+  "concentration": "XDP",
+  "size": 50,
+  "price": 149000,
+  "notes": "Citrus, Green Apple, Cedar, Musk"
+ },
+ {
+  "brand": "Astree",
+  "followers": 1338,
+  "year": 2023,
+  "variant": "A Day at the Park",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 349000,
+  "notes": "Green Grass, Citrus, Fig Leaf, White Tea"
+ },
+ {
+  "brand": "Ataraksia",
+  "followers": 8019,
+  "year": 2021,
+  "variant": "Societeit Harmonie",
+  "concentration": "EDP",
+  "size": 55,
+  "price": 337000,
+  "notes": "Bergamot, Vetiver, Sandalwood, Amber"
+ },
+ {
+  "brand": "Ataraxia",
+  "followers": 1067,
+  "year": 2023,
+  "variant": "Estarossa",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 129000,
+  "notes": "Red Fruits, Rose, Caramel, Musk"
+ },
+ {
+  "brand": "Avalanche",
+  "followers": 1305,
+  "year": 2023,
+  "variant": "Tidal Wave",
+  "concentration": "XDP",
+  "size": 35,
+  "price": 299000,
+  "notes": "Marine Notes, Citrus, Mint, Ambergris"
+ },
+ {
+  "brand": "avantglossy",
+  "followers": 1148,
+  "year": 2021,
+  "variant": "Cloud County",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 115000,
+  "notes": "Cotton Candy, Powdery Notes, Vanilla, Musk"
+ },
+ {
+  "brand": "Avicenna",
+  "followers": 781,
+  "year": 2022,
+  "variant": "Miracle",
+  "concentration": "EDP",
+  "size": 100,
+  "price": 229250,
+  "notes": "Citrus, Lavender, Amber, Cedarwood"
+ },
+ {
+  "brand": "Azwary Perfume",
+  "followers": 432,
+  "year": 2023,
+  "variant": "Magical Instinct",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 250000,
+  "notes": "Bergamot, Jasmine, Patchouli, Vanilla"
+ },
+ {
+  "brand": "Bali Surfer's Perfume",
+  "followers": 5463,
+  "year": 2021,
+  "variant": "Blue Point",
+  "concentration": "EDP",
+  "size": 100,
+  "price": 199999,
+  "notes": "Sea Breeze, Coconut, Citrus, Driftwood"
+ },
+ {
+  "brand": "Beure",
+  "followers": 3648,
+  "year": 2023,
+  "variant": "White Tea",
+  "concentration": "XDP",
+  "size": 50,
+  "price": 149000,
+  "notes": "White Tea, Bergamot, Green Notes, Soft Musk"
+ },
+ {
+  "brand": "BFA Perfumery",
+  "followers": 1533,
+  "year": 2022,
+  "variant": "Oxford",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 199000,
+  "notes": "Lavender, Leather, Cedar, Vetiver"
+ },
+ {
+  "brand": "Black Friday",
+  "followers": 20700,
+  "year": 2018,
+  "variant": "Smells Like Friday 02",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 111200,
+  "notes": "Citrus, Aquatic Notes, Musk, Woody Notes"
+ },
+ {
+  "brand": "Blondeurr Perfume Lab",
+  "followers": 4293,
+  "year": 2023,
+  "variant": "Penthouse",
+  "concentration": "XDP",
+  "size": 50,
+  "price": 169000,
+  "notes": "Champagne, Rose, Amber, Oud"
+ },
+ {
+  "brand": "Bohe",
+  "followers": 25500,
+  "year": 2023,
+  "variant": "Scent of Heaven",
+  "concentration": "XDP",
+  "size": 35,
+  "price": 149500,
+  "notes": "Ylang Ylang, Frangipani, Coconut, Vanilla"
+ },
+ {
+  "brand": "Bonavie",
+  "followers": 73800,
+  "year": 2022,
+  "variant": "Fleur du Jardin",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 34900,
+  "notes": "Rose, Peony, Lily, Green Leaves"
+ },
+ {
+  "brand": "Boura Perfumery",
+  "followers": 6896,
+  "year": 2022,
+  "variant": "Noisy Bathroom",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 143100,
+  "notes": "Soap Accord, Aloe Vera, White Musk, Clean Notes"
+ },
+ {
+  "brand": "Brishka",
+  "followers": 5008,
+  "year": 2022,
+  "variant": "Malibu Night",
+  "concentration": "EDP",
+  "size": 100,
+  "price": 200000,
+  "notes": "Coconut, Tiare Flower, Vanilla, Sandalwood"
+ },
+ {
+  "brand": "Buttonscarves",
+  "followers": 39700,
+  "year": 2021,
+  "variant": "Colmar",
+  "concentration": "EDP",
+  "size": 85,
+  "price": 595000,
+  "notes": "Bergamot, Iris, Amber, Cashmere Wood"
+ },
+ {
+  "brand": "Byliv Perfume",
+  "followers": 324,
+  "year": 2022,
+  "variant": "Black Sapphire",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 120000,
+  "notes": "Blackberry, Violet, Leather, Vanilla"
+ },
+ {
+  "brand": "Caliv Perfume",
+  "followers": 1027,
+  "year": 2023,
+  "variant": "Alter",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 139000,
+  "notes": "Grapefruit, Ginger, Vetiver, Musk"
+ },
+ {
+  "brand": "Calluna Perfume",
+  "followers": 3600,
+  "year": 2023,
+  "variant": "Arum",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 129000,
+  "notes": "Jasmine, Tuberose, Sandalwood, Powdery Musk"
+ },
+ {
+  "brand": "CARESO",
+  "followers": 35700,
+  "year": 2019,
+  "variant": "Clean",
+  "concentration": "EDT",
+  "size": 100,
+  "price": 169000,
+  "notes": "Citrus, Fresh Cotton, Aquatic Notes, White Musk"
+ },
+ {
+  "brand": "Carl & Claire",
+  "followers": 67500,
+  "year": 2020,
+  "variant": "Black Dahlia",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 274000,
+  "notes": "Dahlia, Blackcurrant, Patchouli, Dark Chocolate"
+ },
+ {
+  "brand": "Cuddlenco",
+  "followers": 536,
+  "year": 2023,
+  "variant": "Libido",
+  "concentration": "XDP",
+  "size": 30,
+  "price": 84000,
+  "notes": "Spicy Notes, Amber, Tonka Bean, Cedar"
+ },
+ {
+  "brand": "De Antoine",
+  "followers": 7862,
+  "year": 2019,
+  "variant": "L'amour Toujours",
+  "concentration": "XDP",
+  "size": 100,
+  "price": 420000,
+  "notes": "Rose, Peach, Vanilla, White Musk"
+ },
+ {
+  "brand": "de LUNAR Perfumery",
+  "followers": 11600,
+  "year": 2022,
+  "variant": "Obsess",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 185000,
+  "notes": "Oud, Rose, Saffron, Amber"
+ },
+ {
+  "brand": "De.Claires",
+  "followers": 541000,
+  "year": 2018,
+  "variant": "Petite Pastry",
+  "concentration": "EDP",
+  "size": 55,
+  "price": 185000,
+  "notes": "Butter Pastry, Caramel, Vanilla, Almond"
+ },
+ {
+  "brand": "Dewdrop Perfumery",
+  "followers": 1060,
+  "year": 2023,
+  "variant": "Bali Bouquet",
+  "concentration": "XDP",
+  "size": 50,
+  "price": 55920,
+  "notes": "Frangipani, Jasmine, Green Notes, Musk"
+ },
+ {
+  "brand": "Diell",
+  "followers": 581,
+  "year": 2024,
+  "variant": "Caramella",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 299000,
+  "notes": "Caramel, Milk, Vanilla, Sandalwood"
+ },
+ {
+  "brand": "Douceur Perfume",
+  "followers": 3462,
+  "year": 2019,
+  "variant": "Avetis",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 125000,
+  "notes": "Apple, Cinnamon, Amber, Woody Notes"
+ },
+ {
+  "brand": "el'mntrx",
+  "followers": 685,
+  "year": 2021,
+  "variant": "De Fleurs",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 185000,
+  "notes": "Rose, Lily of the Valley, Peony, Musk"
+ },
+ {
+  "brand": "Eliotte Parfums",
+  "followers": 3266,
+  "year": 2023,
+  "variant": "Vanille Seduction",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 129000,
+  "notes": "Vanilla, Tonka Bean, Caramel, Amber"
+ },
+ {
+  "brand": "EONA",
+  "followers": 1932,
+  "year": 2023,
+  "variant": "Cold Shower",
+  "concentration": "EDP",
+  "size": 75,
+  "price": 329000,
+  "notes": "Mint, Aquatic Notes, Eucalyptus, White Musk"
+ },
+ {
+  "brand": "Eser Perfumery",
+  "followers": 13100,
+  "year": 2022,
+  "variant": "Eden",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 145000,
+  "notes": "Green Apple, Fig, Jasmine, Cedar"
+ },
+ {
+  "brand": "Exxome",
+  "followers": 23000,
+  "year": 2020,
+  "variant": "Orion",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 169000,
+  "notes": "Bergamot, Lavender, Amberwood, Vanilla"
+ },
+ {
+  "brand": "Fabee Scents",
+  "followers": 1168,
+  "year": 2023,
+  "variant": "Exotic",
+  "concentration": "EDP",
+  "size": 35,
+  "price": 96000,
+  "notes": "Mango, Passion Fruit, Ylang Ylang, Musk"
+ },
+ {
+  "brand": "Fabron Fragrance",
+  "followers": 2197,
+  "year": 2022,
+  "variant": "Johan Malik",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 170000,
+  "notes": "Cardamom, Leather, Oud, Tobacco"
+ },
+ {
+  "brand": "Faivers",
+  "followers": 3319,
+  "year": 2022,
+  "variant": "Bitter Honey",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 170100,
+  "notes": "Honey, Orange Blossom, Beeswax, Amber"
+ },
+ {
+  "brand": "Fakhrul Oud",
+  "followers": 7381,
+  "year": 2020,
+  "variant": "Signature 002",
+  "concentration": "XDP",
+  "size": 50,
+  "price": 850000,
+  "notes": "Oud, Rose, Saffron, Sandalwood"
+ },
+ {
+  "brand": "Fetch Fragrance",
+  "followers": 14300,
+  "year": 2020,
+  "variant": "Slow Waltz",
+  "concentration": "EDP",
+  "size": 30,
+  "price": 152900,
+  "notes": "Iris, Violet, Powdery Notes, Sandalwood"
+ },
+ {
+  "brand": "Filosophia",
+  "followers": 2586,
+  "year": 2021,
+  "variant": "Party Anthem",
+  "concentration": "EDP",
+  "size": 50,
+  "price": 150000,
+  "notes": "Champagne, Red Fruits, Praline, Musk"
+ },
+ {
+  "brand": "Fonce",
+  "followers": 17000,
+  "year": 2022,
+  "variant": "Roses Vanille",
+  "concentration": "XDP",
+  "size": 50,
+  "price": 180000,
+  "notes": "Rose, Vanilla, Praline, White Musk"
+ }
+]

@@ -184,7 +184,8 @@ function appendProductCards(products) {
     const aroma = escapeHTML(product.aroma || "");
     const desc = escapeHTML(product.alasan || product.keterangan_produk || "Deodoran alami untuk kebutuhan sehari-hari");
     const harga = formatPrice(product.harga);
-    const shopeeUrl = product.shopee_url || product.link_shopee || product.link_produk || SHOPEE_URL;
+    const isRiset = product.kategori === "Skincare" || product.kategori === "Parfum";
+    const shopeeUrl = product.shopee_url || product.link_shopee || product.link_produk || (isRiset ? "" : SHOPEE_URL);
     // Produk dari dataset riset notebook (id null) tidak punya halaman detail
     const hasDetail = product.id !== null && product.id !== undefined && product.id !== "";
     const detailUrl = hasDetail ? `detail.html?id=${product.id}` : null;
@@ -207,9 +208,11 @@ function appendProductCards(products) {
           <p style="font-size: 13px; color: #394657; margin-bottom: 12px; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;" title="${desc}">${desc}</p>
           <div class="catalog-product-bottom" style="margin-top: auto;">
             <strong style="font-size: 16px;">${harga}</strong>
-            <a href="${escapeHTML(shopeeUrl)}" target="_blank" rel="noopener" class="catalog-buy-btn" aria-label="Beli ${escapeHTML(nama)}" style="padding: 0 12px; height: 36px; font-size: 14px;">
+            ${shopeeUrl
+              ? `<a href="${escapeHTML(shopeeUrl)}" target="_blank" rel="noopener" class="catalog-buy-btn" aria-label="Beli ${escapeHTML(nama)}" style="padding: 0 12px; height: 36px; font-size: 14px;">
               <span class="cart-symbol" aria-hidden="true">🛒</span> Beli
-            </a>
+            </a>`
+              : `<span style="font-size: 11px; color: #6e7782;">Produk riset</span>`}
           </div>
         </div>
       </article>
@@ -235,7 +238,7 @@ function getProductImage(product) {
   }
 
   const key = `${product.nama_produk || ""} ${product.jenis_produk || ""} ${product.aroma || ""}`.toLowerCase();
-  return productImageByKey(key);
+  return productImageByKey(key, product.kategori);
 }
 
 function formatPrice(value) {

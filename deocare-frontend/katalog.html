@@ -27,7 +27,7 @@
   <main class="catalog-main">
     <div class="catalog-container">
       <aside class="catalog-filter-panel" aria-label="Filter katalog">
-        <div class="filter-block category-block">
+        <div class="filter-block category-block" id="filterKategoriDeodoran">
           <h2>Kategori</h2>
           <button type="button" class="category-link active" data-category="">Semua Produk</button>
           <button type="button" class="category-link" data-category="spray">Spray Series</button>
@@ -42,7 +42,7 @@
           <h2>Filter</h2>
         </div>
 
-        <div class="filter-block">
+        <div class="filter-block" id="filterAroma">
           <h3>Aroma</h3>
           <label class="filter-check"><input type="checkbox" id="aromaAll" checked> <span>Semua Aroma</span></label>
           <label class="filter-check"><input type="checkbox" name="aroma" value="lavender"> <span>Lavender</span></label>
@@ -64,7 +64,7 @@
 
         <div class="filter-divider"></div>
 
-        <div class="filter-block">
+        <div class="filter-block" id="filterKulit">
           <h3>Kondisi Kulit & Kebutuhan</h3>
           <label class="filter-check"><input type="checkbox" name="skin" value="sensitif"> <span>Kulit Sensitif</span></label>
           <label class="filter-check"><input type="checkbox" name="skin" value="berbulu"> <span>Kulit Berbulu Lebat</span></label>
@@ -78,7 +78,13 @@
       </aside>
 
       <section class="catalog-products-area" aria-label="Daftar produk">
-        <h1 class="catalog-title">Katalog</h1>
+        <h1 class="catalog-title" id="catalogTitle">Katalog</h1>
+
+        <nav class="catalog-kategori-tabs" aria-label="Kategori katalog" style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:18px;">
+          <a href="katalog.html" class="category-link kategori-tab" data-page="deodoran" style="text-decoration:none; padding:8px 18px; border-radius:999px; border:1.5px solid #2f6b4f;">Deodoran</a>
+          <a href="katalog.html?kategori=skincare" class="category-link kategori-tab" data-page="skincare" style="text-decoration:none; padding:8px 18px; border-radius:999px; border:1.5px solid #2f6b4f;">Skincare</a>
+          <a href="katalog.html?kategori=parfum" class="category-link kategori-tab" data-page="parfum" style="text-decoration:none; padding:8px 18px; border-radius:999px; border:1.5px solid #2f6b4f;">Parfum</a>
+        </nav>
 
         <button type="button" id="mobileFilterToggle" class="mobile-filter-btn">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:8px;"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon></svg>
@@ -149,8 +155,8 @@
   </footer>
 
   <script src="js/config.js"></script>
-  <script src="js/utils.js?v=1"></script>
-  <script src="js/katalog.js?v=12"></script>
+  <script src="js/utils.js?v=2"></script>
+  <script src="js/katalog.js?v=13"></script>
   <script>
     const navToggle = document.getElementById('navToggle');
     const navMenu = document.getElementById('navMenu');
