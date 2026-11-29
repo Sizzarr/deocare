@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://deocare.vercel.app/sitemap.xml
