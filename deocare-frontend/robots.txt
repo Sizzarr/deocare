@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin.html
 
 Sitemap: https://deocare.vercel.app/sitemap.xml
+

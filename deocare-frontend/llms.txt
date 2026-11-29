@@ -1,0 +1,23 @@
+# Deocare Myeongban
+> Brand deodoran natural berbahan dasar tawas (potassium alum) asal Indonesia untuk perlindungan bau badan harian tanpa noda dan aman bagi kulit sensitif.
+
+## Ringkasan Produk
+- **Deocare Spray Series (100ml)**: Deodoran spray praktis berbahan tawas cair dengan pilihan aroma lembut (Lavender, Vanilla, Swifty, Black Opium, Baby Powder) dan Original (Non-Fragrance).
+- **Deocare Batu Tawas Alam**: Kristal tawas murni siap pakai untuk perlindungan maksimal dan ramah bagi kulit sensitif / alergi parfum.
+- **Deocare Roll Crystal**: Deodoran kristal stik praktis dan higienis mudah dibawa bepergian.
+
+## Keunggulan & Bahan
+- Berbahan dasar tawas alami (mineral salt alum) yang menghambat bakteri penyebab bau badan.
+- Bebas paraben dan tidak menggunakan aluminium chlorohydrate sintetis keras.
+- Tidak meninggalkan noda kuning pada pakaian dan tidak membuat ketiak menghitam.
+- Rentang harga terjangkau: Rp25.000 - Rp45.000.
+
+## Layanan & Fitur
+- **Deo Asisten**: Chatbot asisten rekomendasi cerdas untuk memilih varian sesuai kondisi kulit (ketiak gelap, keringat berlebih, kulit sensitif) dan aroma favorit.
+- **Katalog Online**: Jelajahi kategori produk deodoran, filter aroma, dan batasan budget.
+
+## Kanal Resmi
+- Website Resmi: https://deocare.vercel.app/
+- Marketplace Shopee: https://shopee.co.id/-DEOCARE-MYEONGBAN-Deodorant-Tawas-Natural-Spray-100-ml-Organik-Alami-Ketiak-Mengatasi-Bau-Badan-i.118068309.4971998857
+- WhatsApp Layanan Pelanggan: +62895324076993
+- Instagram Resmi: @deocare.myeongban

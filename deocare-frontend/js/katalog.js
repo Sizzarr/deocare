@@ -471,7 +471,7 @@ if (customSortSelect) {
   const judul = { deodoran: "Katalog Deodoran", skincare: "Katalog Skincare", parfum: "Katalog Parfum" };
   const titleEl = document.getElementById("catalogTitle");
   if (titleEl) titleEl.textContent = judul[PAGE_KATEGORI] || "Katalog";
-  document.title = (judul[PAGE_KATEGORI] || "Katalog") + " - Deocare 명반°";
+  document.title = (judul[PAGE_KATEGORI] || "Katalog") + " | Deocare Myeongban";
 
   document.querySelectorAll(".kategori-tab").forEach(tab => {
     const aktif = tab.dataset.page === PAGE_KATEGORI;

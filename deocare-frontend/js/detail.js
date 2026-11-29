@@ -100,6 +100,59 @@ function renderProductDetail(product) {
   const mainDescription = product.keterangan || product.manfaat || "Produk Deocare berbahan dasar tawas.";
   const shortName = getShortName(product);
 
+  // Dynamic SEO & Metadata
+  document.title = `${shortName} | Deocare Myeongban`;
+  const metaDesc = document.querySelector('meta[name="description"]');
+  if (metaDesc) metaDesc.setAttribute('content', `${shortName}: ${mainDescription.slice(0, 150)}`);
+
+  let canonicalEl = document.querySelector('link[rel="canonical"]');
+  if (!canonicalEl) {
+    canonicalEl = document.createElement('link');
+    canonicalEl.rel = 'canonical';
+    document.head.appendChild(canonicalEl);
+  }
+  canonicalEl.href = `https://deocare.vercel.app/detail.html?id=${productId}`;
+
+  const ogTitle = document.querySelector('meta[property="og:title"]');
+  if (ogTitle) ogTitle.content = `${shortName} | Deocare Myeongban`;
+  const ogDesc = document.querySelector('meta[property="og:description"]');
+  if (ogDesc) ogDesc.content = mainDescription.slice(0, 150);
+  const fullImgUrl = imageUrl.startsWith("http") ? imageUrl : `https://deocare.vercel.app/${imageUrl.replace(/^\.?\/?/, "")}`;
+  const ogImg = document.querySelector('meta[property="og:image"]');
+  if (ogImg) ogImg.content = fullImgUrl;
+  const ogUrl = document.querySelector('meta[property="og:url"]');
+  if (ogUrl) ogUrl.content = canonicalEl.href;
+
+  let productSchemaScript = document.getElementById("productSchema");
+  if (!productSchemaScript) {
+    productSchemaScript = document.createElement("script");
+    productSchemaScript.id = "productSchema";
+    productSchemaScript.type = "application/ld+json";
+    document.head.appendChild(productSchemaScript);
+  }
+  try {
+    productSchemaScript.textContent = JSON.stringify({
+      "@context": "https://schema.org/",
+      "@type": "Product",
+      "name": shortName,
+      "image": [fullImgUrl],
+      "description": mainDescription,
+      "brand": {
+        "@type": "Brand",
+        "name": "Deocare Myeongban"
+      },
+      "offers": {
+        "@type": "Offer",
+        "url": canonicalEl.href,
+        "priceCurrency": "IDR",
+        "price": Number(product.harga || 0),
+        "availability": "https://schema.org/InStock"
+      }
+    });
+  } catch (err) {
+    console.warn("Gagal membuat schema product:", err);
+  }
+
   detailContainer.classList.remove("d-none");
 
   detailContainer.innerHTML = `
